@@ -60,9 +60,7 @@ class Parsinator(
         val range = index..<(min(string.length, index + offset))
         return string.substring(range)
     }
-    fun parse(string: String): Any? {
-        return multiplatformParse(string)
-    }
+    fun parse(string: String) = multiplatformParse(string)
     inline fun <reified T : Any> getData() = getData(T::class)
     inline fun <reified T : Any> getDataOrElse(ifAbsent: T) = getDataOrElse(T::class, ifAbsent)
     inline fun <reified T : Any> putDataIfAbsent(value: T) = putDataIfAbsent(T::class, value)
@@ -77,9 +75,7 @@ class Parsinator(
     fun <T : Any> putData(klass: KClass<T>, value: T) = data.put(klass, value)
     fun <T : Any> putDataIfAbsent(klass: KClass<T>, value: T) = data.getOrPut(klass) {value}
     fun <T : Any> hasData(klass: KClass<T>) = data.containsKey(klass)
-    fun <T : Any> ifDataPresent(klass: KClass<T>, func: T.() -> Unit) {
-        getData(klass)?.let { it.func() }
-    }
+    fun <T : Any> ifDataPresent(klass: KClass<T>, func: T.() -> Unit) = getData(klass)?.let { it.func() }
     // call a parser's "makes" block (if it exists, else just return v) and return what the block returns for storage
     @JvmSynthetic
     internal fun construct(parser: AbstractParsinatorParser, v: Any?, start: Int) = handlers[parser]?.func(

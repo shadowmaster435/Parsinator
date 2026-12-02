@@ -9,8 +9,37 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="Fix typo and added missing relock check">
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/ManualParsinatorParser.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/ManualParsinatorParser.kt" afterDir="false" />
+    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="Parsinator state is now modifiable in manual parsers">
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/ByteParsinator.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/AbstractByteParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/array/AbstractArrayByteParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/array/ValByteArrayParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/array/ValDoubleArrayParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/array/ValFloatArrayParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/array/ValIntArrayParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/array/ValLongArrayParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/array/ValShortArrayParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/single/AbstractValByteParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/single/ValByteParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/single/ValDoubleParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/single/ValFloatParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/single/ValIntParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/single/ValLongParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/single/ValShortParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/single/ValStringParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/single/VarLengthParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ByteParsinatorContext.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ByteParsinatorParserOutput.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ByteUtil.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsePointTree.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/jvmMain/kotlin/net/shadowmaster435/parsinator/ByteParsinator.jvm.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/jvmMain/kotlin/net/shadowmaster435/parsinator/util/ByteUtil.jvm.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/nativeMain/kotlin/net/shadowmaster435/parsinator/ByteParsinator.native.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/nativeMain/kotlin/net/shadowmaster435/parsinator/util/ByteUtil.native.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/Parsinator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/Parsinator.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsinatorConstructor.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsinatorConstructor.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsinatorContext.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsinatorContext.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,23 +57,15 @@
         <task path="$PROJECT_DIR$">
           <activation />
         </task>
+        <task path="$PROJECT_DIR$/parsinator">
+          <activation />
+        </task>
         <projects_view>
           <tree_state>
             <expand>
               <path>
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="Parsinator" type="f1a62948:ProjectNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="Parsinator" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="Parsinator" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-                <item name="build" type="c8890929:TasksNode$1" />
               </path>
             </expand>
             <select />
@@ -63,6 +84,7 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="HARD" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -130,7 +152,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/shadowmaste435/IdeaProjects/Parsinator/src/jvmMain/kotlin/net/shadowmaster435/parsinator",
+    "last_opened_file_path": "/home/shadowmaste435/IdeaProjects/Parsinator/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.jshint": "",
     "nodejs_package_manager_path": "npm",
@@ -143,6 +165,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator" />
       <recent name="$PROJECT_DIR$/src/jvmMain/kotlin/net/shadowmaster435/parsinator" />
       <recent name="$PROJECT_DIR$/../ParsinatorTesting/ParsinatorTesting" />
     </key>
@@ -152,9 +175,13 @@
       <recent name="$PROJECT_DIR$/src/commonMain/kotlin" />
     </key>
     <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
+      <recent name="net.shadowmaster435.parsinator.parser.bytes.array" />
+      <recent name="net.shadowmaster435.parsinator.parser.bytes" />
       <recent name="net.shadowmaster435.parsinator.util" />
+      <recent name="net.shadowmaster435.parsinator.bytes" />
     </key>
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
+      <recent name="net.shadowmaster435.parsinator.parser.bytes.single" />
       <recent name="net.shadowmaster435.parsinator.util" />
       <recent name="net.shadowmaster435.parsinator" />
       <recent name="test" />
@@ -485,12 +512,12 @@
     </configuration>
     <list>
       <item itemvalue="Application.Test" />
+      <item itemvalue="Gradle.Parsinator [build]" />
       <item itemvalue="Gradle.parsinator.Parsinator [jvm] (1)" />
       <item itemvalue="Gradle.parsinator.Parsinator [jvm]" />
       <item itemvalue="Gradle.Parsinator [linkReleaseSharedNativeLinux]" />
       <item itemvalue="Gradle.Parsinator [allMetadataJar]" />
       <item itemvalue="Gradle.Parsinator [assemble]" />
-      <item itemvalue="Kotlin/Native Application.testNative[linuxX64]" />
     </list>
     <recent_temporary>
       <list>

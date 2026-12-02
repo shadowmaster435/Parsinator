@@ -30,5 +30,4 @@ value class ParsinatorContext(
     fun <T : Any> ifDataPresent(klass: KClass<T>, func: T.() -> Unit) {
         getData(klass)?.let { it.func() }
     }
-
 }

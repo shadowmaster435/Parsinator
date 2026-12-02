@@ -1,0 +1,53 @@
+package net.shadowmaster435.parsinator.parser.bytes.single
+
+import net.shadowmaster435.parsinator.ByteParsinator
+import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
+import net.shadowmaster435.parsinator.util.ParsinatorErrorType
+import net.shadowmaster435.parsinator.util.safeSlice
+
+sealed class AbstractValByteParser<T>(
+    optional: Boolean,
+    excludeFromChains: Boolean,
+    val requireAllBytes: Boolean,
+    val stride: Int
+) : AbstractByteParsinatorParser<T>(optional, excludeFromChains) {
+    abstract val byteCount: Int
+    protected abstract fun ByteArray.getVal(): Number
+    protected abstract fun ByteArray.putVal(v: T): ByteArray
+    override fun shouldParse(parsinator: ByteParsinator) = true
+
+    override fun parse(parsinator: ByteParsinator) =
+        if (stride > 1) withNoStride(parsinator) else withStride(parsinator)
+
+    private fun withStride(parsinator: ByteParsinator): ParsinatorErrorType? {
+        if (requireAllBytes && !parsinator.inbounds((byteCount - 1) * stride)) return ParsinatorErrorType.EOF
+        val bytes = ByteArray(byteCount) {0}
+        var remainingLength = byteCount
+        repeat(byteCount) {
+            if (parsinator.eof) return@repeat
+            bytes[it] = parsinator.bytes[parsinator.index + it * stride]
+            remainingLength--
+        }
+        storage = (ByteArray(byteCount - remainingLength) {0} + bytes.sliceArray(remainingLength..byteCount)).getVal()
+        finish(parsinator.bytes, start..parsinator.index)
+        storage = construct(parsinator)
+        parsinator.inc(byteCount)
+        return null
+    }
+
+
+    private fun withNoStride(parsinator: ByteParsinator): ParsinatorErrorType? {
+        if (requireAllBytes && !parsinator.inbounds(byteCount - 1)) return ParsinatorErrorType.EOF
+        var bytes = parsinator.bytes.safeSlice(parsinator.index..<(parsinator.index + byteCount))
+        if (bytes.size < byteCount) bytes = ByteArray(byteCount - bytes.size) {0} + bytes
+        storage = bytes.getVal()
+        finish(parsinator.bytes, start..parsinator.index)
+        storage = construct(parsinator)
+        parsinator.inc(byteCount)
+        return null
+    }
+
+    override fun write(parsinator: ByteParsinator, input: T, byteArray: ByteArray) =
+        byteArray.putVal(input)
+
+}
