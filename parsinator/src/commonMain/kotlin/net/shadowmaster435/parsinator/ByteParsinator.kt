@@ -2,7 +2,6 @@ package net.shadowmaster435.parsinator
 
 import net.shadowmaster435.parsinator.dsl.ByteParsinatorBuilder
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
-import net.shadowmaster435.parsinator.dsl.ParsinatorBuilder
 import net.shadowmaster435.parsinator.exception.ParsinatorLockedException
 import net.shadowmaster435.parsinator.util.ByteParsinatorWriter
 import net.shadowmaster435.parsinator.util.ByteParsinatorContext
@@ -58,8 +57,9 @@ class ByteParsinator(
         this.index = i
         return prev
     }
-    fun substring(offset: Int) = bytes.sliceArray(index..<(min(bytes.size, index + offset)))
-    fun parse(string: ByteArray) = multiplatformParse(string)
+
+    fun slice(offset: Int) = bytes.sliceArray(index..<(min(bytes.size, index + offset)))
+    fun parse(bytes: ByteArray) = multiplatformParse(bytes)
     inline fun <reified T : Any> getData() = getData(T::class)
     inline fun <reified T : Any> getDataOrElse(ifAbsent: T) = getDataOrElse(T::class, ifAbsent)
     inline fun <reified T : Any> putDataIfAbsent(value: T) = putDataIfAbsent(T::class, value)
@@ -75,7 +75,7 @@ class ByteParsinator(
     fun <T : Any> putDataIfAbsent(klass: KClass<T>, value: T) = data.getOrPut(klass) {value}
     fun <T : Any> hasData(klass: KClass<T>) = data.containsKey(klass)
     fun <T : Any> ifDataPresent(klass: KClass<T>, func: T.() -> Unit) = getData(klass)?.let { it.func() }
-    // call a parser's "makes" block (if it exists, else just return v) and return what the block returns for storage
+    // call a parser's "read" block (if it exists, else just return v) and return what the block returns for storage
     @JvmSynthetic
     internal fun construct(parser: AbstractByteParsinatorParser, v: Any?, start: Int) = readers[parser]?.func(
         ByteParsinatorContext(Triple(bytes, start..index, this)), v
