@@ -26,10 +26,7 @@ class VarLengthParsinatorParser (
         while (v != 0L) {
             var byte = v.absoluteValue and 0xff
             val hasMore = byte > 127
-            if (hasMore) {
-                byte -= 128
-                byte = -byte
-            }
+            if (hasMore) byte = -(byte - 128)
             result += byte.toByte()
             v = v ushr 8
         }
@@ -41,8 +38,7 @@ class VarLengthParsinatorParser (
         var i = 0
         while (i < 9) {
             parsinator.byte?.let {
-                val hasMore = it < 0
-                v += abs(it.toLong() + (if (hasMore) 1 else 0))
+                v += abs(it.toLong() + (if (it < 0) 1 else 0))
                 if (i < 7) v = v shl 7
             } ?: break
             parsinator.inc(stride)
@@ -60,8 +56,7 @@ class VarLengthParsinatorParser (
         var i = 0
         while (i < 9) {
             parsinator.byte?.let {
-                val hasMore = it < 0
-                v += abs(it.toLong() + (if (hasMore) 1 else 0))
+                v += abs(it.toLong() + (if (it < 0) 1 else 0))
                 if (i < 7) v = v shl 7
             } ?: break
             parsinator.inc()

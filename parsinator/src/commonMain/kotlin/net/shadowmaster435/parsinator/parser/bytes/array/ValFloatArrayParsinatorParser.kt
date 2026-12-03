@@ -13,14 +13,12 @@ class ValFloatArrayParsinatorParser(
     optional, excludeFromChains, stride, size
 ) {
     override val byteCount: Int = 4
-    override fun FloatArray.set(index: Int, v: Any) { this[index] = v as Float }
+    override fun FloatArray.set(index: Int, v: Any) {this[index] = v as Float}
     override fun make(size: Int) = FloatArray(size)
     override fun getVal(bytes: ByteArray) = bytes.getFloat(0)
     override fun getVals(bytes: ByteArray, v: FloatArray): ByteArray {
         var result = bytes
-        v.forEach {
-            result = result.appendFloat(it)
-        }
+        v.forEach {result = result.appendFloat(it)}
         return result
     }
 }

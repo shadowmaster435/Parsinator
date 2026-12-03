@@ -12,7 +12,6 @@ internal class WrapperParsinatorParser(
     override fun shouldParse(parsinator: Parsinator) = parser.shouldParse(parsinator)
     @JvmField val isWhitespace = parser is WhitespaceParsinatorParser
 
-
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
         val parsed = parser.parse(parsinator)
         if (!optional && parsed != null) return parsed

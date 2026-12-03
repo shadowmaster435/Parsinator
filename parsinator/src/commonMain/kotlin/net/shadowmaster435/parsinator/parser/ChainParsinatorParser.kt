@@ -45,9 +45,7 @@ class ChainParsinatorParser(
                 return null
             }
             if (first || entry.shouldParse(parsinator)) {
-
                 val parsed = entry.parse(parsinator)
-
                 if (trailing && parsed != null) {
                     storage = chainStorage
                     finish(null, start..parsinator.index)

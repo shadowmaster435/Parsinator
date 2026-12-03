@@ -13,14 +13,12 @@ class ValIntArrayParsinatorParser(
     optional, excludeFromChains, stride, size
 ) {
     override val byteCount: Int = 4
-    override fun IntArray.set(index: Int, v: Any) { this[index] = v as Int }
+    override fun IntArray.set(index: Int, v: Any) {this[index] = v as Int}
     override fun make(size: Int) = IntArray(size)
     override fun getVal(bytes: ByteArray) = bytes.getInt(0)
     override fun getVals(bytes: ByteArray, v: IntArray): ByteArray {
         var result = bytes
-        v.forEach {
-            result = result.appendInt(it)
-        }
+        v.forEach {result = result.appendInt(it)}
         return result
     }
 }

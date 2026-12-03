@@ -29,7 +29,6 @@ class TokenParsinatorParser(
             storage = construct(parsinator)
             return null
         }
-
         return if (optional) null else ParsinatorErrorType.EOF
     }
 }

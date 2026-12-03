@@ -8,7 +8,6 @@ import kotlin.jvm.JvmSynthetic
 class WhitespaceParsinatorParser(
     optional: Boolean,
 ) : AbstractParsinatorParser(optional, true) {
-
     override fun shouldParse(parsinator: Parsinator) = parsinator.char?.let{ WHITESPACE.matches(it.toString())} ?: false
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {

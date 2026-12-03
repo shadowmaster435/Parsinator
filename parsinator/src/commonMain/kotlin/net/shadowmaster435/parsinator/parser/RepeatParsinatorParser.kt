@@ -36,8 +36,7 @@ class RepeatParsinatorParser(
                 finish(null, start..parsinator.index)
                 construct(parsinator)
                 return null
-            } else
-                chain.storage?.let { repeatStorage.addAll(it as Collection<Any?>) }
+            } else chain.storage?.let { repeatStorage.addAll(it as Collection<Any?>) }
 
             if (parsinator.eof) {
                 storage = repeatStorage

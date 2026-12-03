@@ -23,9 +23,8 @@ sealed class AbstractArrayByteParser<T>(
 
     override fun shouldParse(parsinator: ByteParsinator) = true
 
-    override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
-        return if (stride > 1) withNoStride(parsinator) else withStride(parsinator)
-    }
+    override fun parse(parsinator: ByteParsinator) =
+        if (stride > 1) withNoStride(parsinator) else withStride(parsinator)
 
     private fun withStride(parsinator: ByteParsinator): ParsinatorErrorType? {
         if (!parsinator.inbounds(stride * byteCount * size - 1)) return ParsinatorErrorType.EOF
@@ -35,7 +34,6 @@ sealed class AbstractArrayByteParser<T>(
             repeat(byteCount) { i ->
                 bytes[i] = parsinator.bytes[parsinator.index + (it + i) * stride]
             }
-
             values.set(it, getVal(bytes))
         }
         storage = values

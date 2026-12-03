@@ -20,7 +20,6 @@ open class Stack<T> : MutableList<T> {
     constructor(from: Collection<T>) : this() {
         holderList = ArrayList(from)
     }
-
     override fun toString() = "$holderList"
     //region boilerplate
     override fun isEmpty() = holderList.isEmpty()

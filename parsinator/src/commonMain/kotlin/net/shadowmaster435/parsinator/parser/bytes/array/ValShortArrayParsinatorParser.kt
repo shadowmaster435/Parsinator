@@ -13,7 +13,7 @@ class ValShortArrayParsinatorParser(
     optional, excludeFromChains, stride, size
 ) {
     override val byteCount: Int = 2
-    override fun ShortArray.set(index: Int, v: Any) { this[index] = v as Short }
+    override fun ShortArray.set(index: Int, v: Any) {this[index] = v as Short}
     override fun make(size: Int) = ShortArray(size)
     override fun getVal(bytes: ByteArray) = bytes.getShort(0)
     override fun getVals(bytes: ByteArray, v: ShortArray): ByteArray {

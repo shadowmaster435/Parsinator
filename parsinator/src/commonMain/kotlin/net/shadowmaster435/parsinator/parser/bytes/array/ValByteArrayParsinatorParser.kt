@@ -9,7 +9,7 @@ class ValByteArrayParsinatorParser(
     optional, excludeFromChains, stride, size
 ) {
     override val byteCount: Int = 1
-    override fun ByteArray.set(index: Int, v: Any) { this[index] = v as Byte }
+    override fun ByteArray.set(index: Int, v: Any) {this[index] = v as Byte}
     override fun make(size: Int) = ByteArray(size)
     override fun getVal(bytes: ByteArray) = bytes[0]
     override fun getVals(bytes: ByteArray, v: ByteArray) = bytes + v

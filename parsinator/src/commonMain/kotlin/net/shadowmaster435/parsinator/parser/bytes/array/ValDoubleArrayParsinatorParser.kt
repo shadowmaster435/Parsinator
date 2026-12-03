@@ -12,14 +12,12 @@ class ValDoubleArrayParsinatorParser(
     optional, excludeFromChains, stride, size
 ) {
     override val byteCount: Int = 4
-    override fun DoubleArray.set(index: Int, v: Any) { this[index] = v as Double }
+    override fun DoubleArray.set(index: Int, v: Any) {this[index] = v as Double}
     override fun make(size: Int) = DoubleArray(size)
     override fun getVal(bytes: ByteArray) = bytes.getDouble(0)
     override fun getVals(bytes: ByteArray, v: DoubleArray): ByteArray {
         var result = bytes
-        v.forEach {
-            result = result.appendDouble(it)
-        }
+        v.forEach {result = result.appendDouble(it)}
         return result
     }
 }

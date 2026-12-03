@@ -26,8 +26,7 @@ class NameParsinatorParser(
                     }
                 }
             }
-            val char = parsinator.char
-            if (parsinator.eof || !allowedChars.matches(char.toString())) {
+            if (parsinator.eof || !allowedChars.matches(parsinator.char.toString())) {
                 if (!canBeEmpty && collected.isEmpty()) return ParsinatorErrorType.EMPTY_NAME
                 storage = collected
                 finish(parsinator.string, start..parsinator.index)

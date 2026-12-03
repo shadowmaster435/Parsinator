@@ -13,18 +13,15 @@ class SkipParsinatorParser(@JvmField val incBy: Int, @JvmField val incUntil: ((c
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
         start = parsinator.index
         relock(parsinator) {
-            if (incUntil != null)
-                while (parsinator.char != null && !incUntil(parsinator.char!!)) relock(parsinator) {parsinator.inc()}
-            else relock(parsinator) {
-                parsinator.inc(incBy)
-            }
+            if (incUntil != null) while (
+                parsinator.char != null && !incUntil(parsinator.char!!)
+            ) relock(parsinator) {parsinator.inc()}
+            else relock(parsinator) {parsinator.inc(incBy)}
         }
         if (hasMakes) {
             finish(parsinator.string, start..parsinator.index)
             storage = construct(parsinator)
-
         }
-
         return null
     }
 }

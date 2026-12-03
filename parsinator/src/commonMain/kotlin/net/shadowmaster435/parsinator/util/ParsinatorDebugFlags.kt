@@ -15,6 +15,7 @@ value class ParsinatorDebugFlags private constructor(
     val parserHardThrow get() = (flags and 0b100000) != 0
 
     infix fun or(other: ParsinatorDebugFlags) = flags or other.flags
+
     constructor(
         indexBoundsErrors: Boolean = false,
         indexBoundsStackTrace: Boolean = false,
@@ -32,8 +33,6 @@ value class ParsinatorDebugFlags private constructor(
             parserHardThrow
         )
     )
-
-
 
     companion object {
         @JvmStatic

@@ -19,11 +19,11 @@ class Parsinator(
     @JvmSynthetic internal var actualString: String? = null
     @JvmSynthetic internal val data = hashMapOf<KClass<*>, Any>()
 
-
     val string: String get() {
         if (actualString == null) throw IllegalStateException("Cannot get string while not parsing")
         return actualString!!
     }
+
     var index = 0; @JvmSynthetic internal set
     var locked = false; @JvmSynthetic internal set
     val char get() = string.getOrNull(index)
@@ -81,7 +81,6 @@ class Parsinator(
     internal fun construct(parser: AbstractParsinatorParser, v: Any?, start: Int) = handlers[parser]?.func(
         ParsinatorContext(Triple(string, start..index, this)), v
     ) ?: v
-
 
     fun inbounds(srcIndex: Int, offset: Int) = srcIndex + offset < string.length
     fun inbounds(offset: Int) = index + offset < string.length
