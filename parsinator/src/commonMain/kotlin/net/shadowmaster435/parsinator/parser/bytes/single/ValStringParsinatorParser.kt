@@ -2,11 +2,12 @@ package net.shadowmaster435.parsinator.parser.bytes.single
 
 import net.shadowmaster435.parsinator.ByteParsinator
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
+import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
 
 class ValStringParsinatorParser(
     optional: Boolean, excludeFromChains: Boolean
-) : AbstractByteParsinatorParser<String>(optional, excludeFromChains) {
+) : AbstractByteParsinatorParser(optional, excludeFromChains) {
     override fun shouldParse(parsinator: ByteParsinator) = true
 
     override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
@@ -27,7 +28,8 @@ class ValStringParsinatorParser(
 
     override fun write(
         parsinator: ByteParsinator,
-        input: String,
-        byteArray: ByteArray
-    ) = byteArray + input.encodeToByteArray() + 0
+        input: Any?,
+    ) = (input as? String)?.let {
+        ByteParsinatorWriteResult(it.encodeToByteArray() + 0)
+    } ?: ByteParsinatorWriteResult("Input value must be a String, got '${input?.let { it::class.simpleName } ?: "null"}'")
 }

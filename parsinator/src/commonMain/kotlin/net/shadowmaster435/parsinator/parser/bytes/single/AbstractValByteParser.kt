@@ -2,18 +2,20 @@ package net.shadowmaster435.parsinator.parser.bytes.single
 
 import net.shadowmaster435.parsinator.ByteParsinator
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
+import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
 import net.shadowmaster435.parsinator.util.safeSlice
 
-sealed class AbstractValByteParser<T>(
+sealed class AbstractValByteParser(
     optional: Boolean,
     excludeFromChains: Boolean,
     val requireAllBytes: Boolean,
     val stride: Int
-) : AbstractByteParsinatorParser<T>(optional, excludeFromChains) {
+) : AbstractByteParsinatorParser(optional, excludeFromChains) {
     abstract val byteCount: Int
+    protected abstract val name: String
     protected abstract fun ByteArray.getVal(): Number
-    protected abstract fun ByteArray.putVal(v: T): ByteArray
+    protected abstract fun convertVal(v: Number): ByteArray
     override fun shouldParse(parsinator: ByteParsinator) = true
 
     override fun parse(parsinator: ByteParsinator) =
@@ -35,7 +37,6 @@ sealed class AbstractValByteParser<T>(
         return null
     }
 
-
     private fun withNoStride(parsinator: ByteParsinator): ParsinatorErrorType? {
         if (requireAllBytes && !parsinator.inbounds(byteCount - 1)) return ParsinatorErrorType.EOF
         var bytes = parsinator.bytes.safeSlice(parsinator.index..<(parsinator.index + byteCount))
@@ -47,7 +48,7 @@ sealed class AbstractValByteParser<T>(
         return null
     }
 
-    override fun write(parsinator: ByteParsinator, input: T, byteArray: ByteArray) =
-        byteArray.putVal(input)
-
+    override fun write(parsinator: ByteParsinator, input: Any?) = (input as? Number)?.let {
+        ByteParsinatorWriteResult(convertVal(it))
+    } ?: ByteParsinatorWriteResult("Input value must be a $name, got '${input?.let { it::class } ?: "null"}'")
 }

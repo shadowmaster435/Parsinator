@@ -2,15 +2,16 @@ package net.shadowmaster435.parsinator.parser.bytes.single
 
 import net.shadowmaster435.parsinator.ByteParsinator
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
+import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
+import net.shadowmaster435.parsinator.util.varLengthBytes
 import kotlin.math.abs
-import kotlin.math.absoluteValue
 
 class VarLengthParsinatorParser (
     optional: Boolean,
     excludeFromChains: Boolean,
     val stride: Int
-) : AbstractByteParsinatorParser<Long>(optional, excludeFromChains) {
+) : AbstractByteParsinatorParser(optional, excludeFromChains) {
     override fun shouldParse(parsinator: ByteParsinator) = true
 
     override fun parse(parsinator: ByteParsinator) =
@@ -18,20 +19,10 @@ class VarLengthParsinatorParser (
 
     override fun write(
         parsinator: ByteParsinator,
-        input: Long,
-        byteArray: ByteArray
-    ): ByteArray {
-        var result = ByteArray(0)
-        var v = input.absoluteValue
-        while (v != 0L) {
-            var byte = v.absoluteValue and 0xff
-            val hasMore = byte > 127
-            if (hasMore) byte = -(byte - 128)
-            result += byte.toByte()
-            v = v ushr 8
-        }
-        return byteArray + result.reversed()
-    }
+        input: Any?,
+    ) = (input as? Long)?.let {
+        ByteParsinatorWriteResult(it.varLengthBytes())
+    } ?: ByteParsinatorWriteResult("Input value must be a Long(varLen), got '${input?.let { it::class.simpleName } ?: "null"}'")
 
     private fun withStride(parsinator: ByteParsinator): ParsinatorErrorType? {
         var v = 0L

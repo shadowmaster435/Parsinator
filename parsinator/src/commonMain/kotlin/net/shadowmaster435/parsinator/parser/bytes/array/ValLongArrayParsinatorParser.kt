@@ -12,12 +12,13 @@ class ValLongArrayParsinatorParser(
 ) : AbstractArrayByteParser<LongArray>(
     optional, excludeFromChains, stride, size
 ) {
+    override val name: String get() = "Long"
     override val byteCount: Int = 8
     override fun LongArray.set(index: Int, v: Any) {this[index] = v as Long}
     override fun make(size: Int) = LongArray(size)
     override fun getVal(bytes: ByteArray) = bytes.getLong(0)
-    override fun getVals(bytes: ByteArray, v: LongArray): ByteArray {
-        var result = bytes
+    override fun getVals(v: LongArray): ByteArray {
+        var result = byteArrayOf()
         v.forEach {result = result.appendLong(it)}
         return result
     }

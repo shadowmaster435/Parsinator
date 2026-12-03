@@ -3,8 +3,9 @@ package net.shadowmaster435.parsinator
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.dsl.ParsinatorBuilder
 import net.shadowmaster435.parsinator.exception.ParsinatorLockedException
-import net.shadowmaster435.parsinator.util.ByteParsinatorConstructor
+import net.shadowmaster435.parsinator.util.ByteParsinatorWriter
 import net.shadowmaster435.parsinator.util.ByteParsinatorContext
+import net.shadowmaster435.parsinator.util.ByteParsinatorReader
 import net.shadowmaster435.parsinator.util.ParsinatorDebugFlags
 import kotlin.jvm.JvmSynthetic
 import kotlin.math.min
@@ -13,8 +14,9 @@ import kotlin.reflect.KClass
 
 class ByteParsinator(
     val debugFlags: ParsinatorDebugFlags,
-    private val handlers: Map<AbstractByteParsinatorParser<*>, ByteParsinatorConstructor<*>?>,
-    @JvmSynthetic internal val parser: AbstractByteParsinatorParser<*>
+    private val readers: Map<AbstractByteParsinatorParser, ByteParsinatorReader<*>>,
+    private val writers: Map<AbstractByteParsinatorParser, ByteParsinatorWriter<*, *>>,
+    @JvmSynthetic internal val parser: AbstractByteParsinatorParser
 ) {
     @JvmSynthetic internal var actualBytes: ByteArray? = null
     @JvmSynthetic internal val data = hashMapOf<KClass<*>, Any>()
@@ -74,10 +76,13 @@ class ByteParsinator(
     fun <T : Any> ifDataPresent(klass: KClass<T>, func: T.() -> Unit) = getData(klass)?.let { it.func() }
     // call a parser's "makes" block (if it exists, else just return v) and return what the block returns for storage
     @JvmSynthetic
-    internal fun construct(parser: AbstractByteParsinatorParser<*>, v: Any?, start: Int) = handlers[parser]?.func(
+    internal fun construct(parser: AbstractByteParsinatorParser, v: Any?, start: Int) = readers[parser]?.func(
         ByteParsinatorContext(Triple(bytes, start..index, this)), v
     ) ?: v
-
+    @JvmSynthetic
+    internal fun convert(parser: AbstractByteParsinatorParser, input: Any?) = writers[parser]?.write(
+        ByteParsinatorContext(Triple(bytes, bytes.indices, this)), input
+    )
 
     fun inbounds(srcIndex: Int, offset: Int) = srcIndex + offset < bytes.size
     fun inbounds(offset: Int) = index + offset < bytes.size

@@ -12,12 +12,13 @@ class ValShortArrayParsinatorParser(
 ) : AbstractArrayByteParser<ShortArray>(
     optional, excludeFromChains, stride, size
 ) {
+    override val name: String get() = "Short"
     override val byteCount: Int = 2
     override fun ShortArray.set(index: Int, v: Any) {this[index] = v as Short}
     override fun make(size: Int) = ShortArray(size)
     override fun getVal(bytes: ByteArray) = bytes.getShort(0)
-    override fun getVals(bytes: ByteArray, v: ShortArray): ByteArray {
-        var result = bytes
+    override fun getVals(v: ShortArray): ByteArray {
+        var result = byteArrayOf()
         v.forEach {
             result = result.appendShort(it)
         }

@@ -11,12 +11,13 @@ class ValDoubleArrayParsinatorParser(
 ) : AbstractArrayByteParser<DoubleArray>(
     optional, excludeFromChains, stride, size
 ) {
+    override val name: String get() = "Double"
     override val byteCount: Int = 4
     override fun DoubleArray.set(index: Int, v: Any) {this[index] = v as Double}
     override fun make(size: Int) = DoubleArray(size)
     override fun getVal(bytes: ByteArray) = bytes.getDouble(0)
-    override fun getVals(bytes: ByteArray, v: DoubleArray): ByteArray {
-        var result = bytes
+    override fun getVals(v: DoubleArray): ByteArray {
+        var result = byteArrayOf()
         v.forEach {result = result.appendDouble(it)}
         return result
     }

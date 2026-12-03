@@ -2,6 +2,7 @@ package net.shadowmaster435.parsinator.parser.bytes.array
 
 import net.shadowmaster435.parsinator.ByteParsinator
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
+import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
 import net.shadowmaster435.parsinator.util.getShort
 
@@ -11,15 +12,16 @@ sealed class AbstractArrayByteParser<T>(
     val stride: Int,
     val size: Int
 
-) : AbstractByteParsinatorParser<T>(
+) : AbstractByteParsinatorParser(
     optional, excludeFromChains
 ) {
     abstract val byteCount: Int
+    protected abstract val name: String
 
     protected abstract fun T.set(index: Int, v: Any)
     protected abstract fun make(size: Int): T
     protected abstract fun getVal(bytes: ByteArray): Any
-    protected abstract fun getVals(bytes: ByteArray, v: T): ByteArray
+    protected abstract fun getVals(v: T): ByteArray
 
     override fun shouldParse(parsinator: ByteParsinator) = true
 
@@ -43,7 +45,6 @@ sealed class AbstractArrayByteParser<T>(
         return null
     }
 
-
     private fun withNoStride(parsinator: ByteParsinator): ParsinatorErrorType? {
         if (!parsinator.inbounds(size * byteCount - 1)) return ParsinatorErrorType.EOF
         val values = make(size)
@@ -63,5 +64,8 @@ sealed class AbstractArrayByteParser<T>(
         return null
     }
 
-    override fun write(parsinator: ByteParsinator, input: T, byteArray: ByteArray) = getVals(byteArray, input)
+    @Suppress("UNCHECKED_CAST")
+    override fun write(parsinator: ByteParsinator, input: Any?) = (input as? T)?.let {
+        ByteParsinatorWriteResult(getVals(it))
+    } ?: ByteParsinatorWriteResult("Input value must be a ${name}Array, got '${input?.let { it::class.simpleName } ?: "null"}'")
 }
