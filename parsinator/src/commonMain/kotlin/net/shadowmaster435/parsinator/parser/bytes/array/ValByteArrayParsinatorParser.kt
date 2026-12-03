@@ -12,4 +12,5 @@ class ValByteArrayParsinatorParser(
     override fun ByteArray.set(index: Int, v: Any) { this[index] = v as Byte }
     override fun make(size: Int) = ByteArray(size)
     override fun getVal(bytes: ByteArray) = bytes[0]
+    override fun getVals(bytes: ByteArray, v: ByteArray) = bytes + v
 }

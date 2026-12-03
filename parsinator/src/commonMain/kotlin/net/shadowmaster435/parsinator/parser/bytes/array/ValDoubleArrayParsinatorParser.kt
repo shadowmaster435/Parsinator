@@ -1,5 +1,6 @@
 package net.shadowmaster435.parsinator.parser.bytes.array
 
+import net.shadowmaster435.parsinator.util.appendDouble
 import net.shadowmaster435.parsinator.util.getDouble
 
 class ValDoubleArrayParsinatorParser(
@@ -14,4 +15,11 @@ class ValDoubleArrayParsinatorParser(
     override fun DoubleArray.set(index: Int, v: Any) { this[index] = v as Double }
     override fun make(size: Int) = DoubleArray(size)
     override fun getVal(bytes: ByteArray) = bytes.getDouble(0)
+    override fun getVals(bytes: ByteArray, v: DoubleArray): ByteArray {
+        var result = bytes
+        v.forEach {
+            result = result.appendDouble(it)
+        }
+        return result
+    }
 }

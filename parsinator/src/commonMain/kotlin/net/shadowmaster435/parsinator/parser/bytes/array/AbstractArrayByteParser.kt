@@ -19,6 +19,7 @@ sealed class AbstractArrayByteParser<T>(
     protected abstract fun T.set(index: Int, v: Any)
     protected abstract fun make(size: Int): T
     protected abstract fun getVal(bytes: ByteArray): Any
+    protected abstract fun getVals(bytes: ByteArray, v: T): ByteArray
 
     override fun shouldParse(parsinator: ByteParsinator) = true
 
@@ -64,8 +65,5 @@ sealed class AbstractArrayByteParser<T>(
         return null
     }
 
-    override fun write(parsinator: ByteParsinator, input: T, byteArray: ByteArray): ByteArray {
-        TODO("Not yet implemented")
-    }
-
+    override fun write(parsinator: ByteParsinator, input: T, byteArray: ByteArray) = getVals(byteArray, input)
 }

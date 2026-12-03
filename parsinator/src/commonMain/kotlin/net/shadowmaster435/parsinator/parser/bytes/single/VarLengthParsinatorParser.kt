@@ -4,6 +4,7 @@ import net.shadowmaster435.parsinator.ByteParsinator
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
 import kotlin.math.abs
+import kotlin.math.absoluteValue
 
 class VarLengthParsinatorParser (
     optional: Boolean,
@@ -20,7 +21,19 @@ class VarLengthParsinatorParser (
         input: Long,
         byteArray: ByteArray
     ): ByteArray {
-        TODO("Not yet implemented")
+        var result = ByteArray(0)
+        var v = input.absoluteValue
+        while (v != 0L) {
+            var byte = v.absoluteValue and 0xff
+            val hasMore = byte > 127
+            if (hasMore) {
+                byte -= 128
+                byte = -byte
+            }
+            result += byte.toByte()
+            v = v ushr 8
+        }
+        return byteArray + result.reversed()
     }
 
     private fun withStride(parsinator: ByteParsinator): ParsinatorErrorType? {

@@ -1,5 +1,7 @@
 package net.shadowmaster435.parsinator.parser.bytes.array
 
+import net.shadowmaster435.parsinator.util.appendDouble
+import net.shadowmaster435.parsinator.util.appendFloat
 import net.shadowmaster435.parsinator.util.getFloat
 
 class ValFloatArrayParsinatorParser(
@@ -14,4 +16,11 @@ class ValFloatArrayParsinatorParser(
     override fun FloatArray.set(index: Int, v: Any) { this[index] = v as Float }
     override fun make(size: Int) = FloatArray(size)
     override fun getVal(bytes: ByteArray) = bytes.getFloat(0)
+    override fun getVals(bytes: ByteArray, v: FloatArray): ByteArray {
+        var result = bytes
+        v.forEach {
+            result = result.appendFloat(it)
+        }
+        return result
+    }
 }
