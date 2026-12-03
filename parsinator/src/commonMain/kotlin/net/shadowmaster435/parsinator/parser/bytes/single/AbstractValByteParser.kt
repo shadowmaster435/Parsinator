@@ -6,6 +6,8 @@ import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
 import net.shadowmaster435.parsinator.util.safeSlice
 
+// If your wondering why the names are like this
+// blame autocomplete for prioritizing your own class names over native ones
 sealed class AbstractValByteParser(
     optional: Boolean,
     excludeFromChains: Boolean,

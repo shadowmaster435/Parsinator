@@ -4,6 +4,7 @@ import net.shadowmaster435.parsinator.ByteParsinator
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
+import net.shadowmaster435.parsinator.util.varLengthBytes
 import net.shadowmaster435.parsinator.util.varLengthWithLength
 import kotlin.math.min
 
@@ -45,7 +46,22 @@ sealed class AbstractTableByteParser<V>(
     override fun write(
         parsinator: ByteParsinator,
         input: Any?
-    ) = (input as? V)?.let {
-        ByteParsinatorWriteResult(writeVal(it))
-    } ?: ByteParsinatorWriteResult("Input value must be a $name, got '${input?.let { it::class.simpleName } ?: "null"}'")
+    ) = (input as? Collection<V>)?.let {
+        val set = linkedSetOf<V>()
+        val indexes = mutableListOf<Long>()
+        for (any in input) {
+            if (set.contains(any)) indexes.add(set.indexOf(any).toLong())
+            else any?.let { any ->
+                indexes.add(set.size.toLong())
+                set.add(any)
+            } ?: ByteParsinatorWriteResult("Collection value must be a $name, got '${any?.let { any -> any::class.simpleName } ?: "null"}'")
+        }
+        val valLenBytes = set.size.toLong().varLengthBytes()
+        val indexLenBytes = indexes.size.toLong().varLengthBytes()
+        ByteParsinatorWriteResult(valLenBytes + indexLenBytes + buildList {
+            for (index in indexes) for (byte in index.varLengthBytes()) {
+                add(byte)
+            }
+        }.toByteArray())
+    } ?: ByteParsinatorWriteResult("Input value must be a Collection<$name>, got '${input?.let { it::class.simpleName } ?: "null"}'")
 }

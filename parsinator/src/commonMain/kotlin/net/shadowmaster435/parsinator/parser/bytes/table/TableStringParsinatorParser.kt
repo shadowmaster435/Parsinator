@@ -2,7 +2,7 @@ package net.shadowmaster435.parsinator.parser.bytes.table
 
 import net.shadowmaster435.parsinator.ByteParsinator
 
-class StringTableParsinatorParser(
+class TableStringParsinatorParser(
     optional: Boolean,
     excludeFromChains: Boolean,
 ) : AbstractTableByteParser<String>(optional, excludeFromChains) {
