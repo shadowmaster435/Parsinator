@@ -422,15 +422,6 @@ sealed interface ByteParsers {
     fun value(excludeFromChains: Boolean = false, requireAllBytes: Boolean = true, stride: Int = 1) = ValueParams(this, excludeFromChains, requireAllBytes, stride)
     fun table(excludeFromChains: Boolean) = TableParams(this, excludeFromChains)
 
-    fun a() {
-        value() of int8(true) read {
-            it as Byte
-            it - 1
-        } write { a: Byte ->
-            a + 1
-        }
-    }
-
     @ByteMarker
     class ArrayParams(val builder: ByteParsers, val size: Int, val excludeFromChains: Boolean, val stride: Int): Params {
         override infix fun of(v: Val): ByteParsinatorHolder {

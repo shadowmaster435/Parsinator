@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "net.shadowmaster435"
-version = "1.0"
+version = "2.0"
 
 repositories {
     mavenCentral()
@@ -53,11 +53,11 @@ kotlin {
 
 
 tasks.register<Zip>("packageLinuxKlib") {
+    description = "Output klib"
     archiveFileName.set("parsinator-linux-${version}.klib")
 
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
 
-    // Define what files to include in the ZIP
     from(layout.buildDirectory.dir("classes/kotlin/nativeLinux/main/klib/parsinator"))
 }
 
