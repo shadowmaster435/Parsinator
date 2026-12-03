@@ -28,7 +28,7 @@ class ChainByteParsinatorParser(
 
     override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
         val chainStorage = mutableListOf<Any?>()
-        var length = 0 // amount of successfully parse things
+        var length = 0 // amount of successfully parsed things
         var index = 0 // chain index
         start = parsinator.index
         var first = true
@@ -69,6 +69,7 @@ class ChainByteParsinatorParser(
         input: Any?,
     ): ByteParsinatorWriteResult {
         var result: ByteArray = byteArrayOf()
+        var i = 0
         for (it in chain) {
             if (!it.excludeFromChains) {
                 val bytes = it.write(parsinator, input)
@@ -76,6 +77,7 @@ class ChainByteParsinatorParser(
                     return ByteParsinatorWriteResult("Chain failed to write")
                 result += bytes.bytes!!
             }
+            i++
         }
         return ByteParsinatorWriteResult(result)
     }

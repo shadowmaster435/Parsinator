@@ -22,7 +22,7 @@ class ChainParsinatorParser(
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
         val chainStorage = mutableListOf<Any?>()
-        var length = 0 // amount of successfully parse things
+        var length = 0 // amount of successfully parsed things
         var index = 0 // chain index
         start = parsinator.index
         var first = true

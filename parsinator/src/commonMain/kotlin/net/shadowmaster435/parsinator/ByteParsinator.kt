@@ -1,5 +1,6 @@
 package net.shadowmaster435.parsinator
 
+import net.shadowmaster435.parsinator.dsl.ByteParsinatorBuilder
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.dsl.ParsinatorBuilder
 import net.shadowmaster435.parsinator.exception.ParsinatorLockedException
@@ -88,8 +89,8 @@ class ByteParsinator(
     fun inbounds(offset: Int) = index + offset < bytes.size
 
     companion object {
-        operator fun invoke(flags: ParsinatorDebugFlags = ParsinatorDebugFlags.NONE, init: ParsinatorBuilder.() -> Unit) =
-            ParsinatorBuilder(flags, init)
+        operator fun invoke(flags: ParsinatorDebugFlags = ParsinatorDebugFlags.NONE, init: ByteParsinatorBuilder.() -> Unit) =
+            ByteParsinatorBuilder(flags, init)
     }
 }
 
