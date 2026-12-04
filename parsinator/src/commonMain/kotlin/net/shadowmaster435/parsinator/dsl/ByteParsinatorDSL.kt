@@ -421,10 +421,11 @@ sealed interface ByteParsers {
     fun list(excludeFromChains: Boolean = false, stride: Int = 1) = ListParams(this, excludeFromChains, stride)
     fun value(excludeFromChains: Boolean = false, requireAllBytes: Boolean = true, stride: Int = 1) = ValueParams(this, excludeFromChains, requireAllBytes, stride)
     fun table(excludeFromChains: Boolean) = TableParams(this, excludeFromChains)
+    infix fun Params.of(v: Val) = ofType(v)
 
     @ByteMarker
     class ArrayParams(val builder: ByteParsers, val size: Int, val excludeFromChains: Boolean, val stride: Int): Params {
-        override infix fun of(v: Val): ByteParsinatorHolder {
+        override infix fun ofType(v: Val): ByteParsinatorHolder {
             val params = ArrayParsers(builder, size, excludeFromChains, stride)
             return when(v) {
                 is ValByte -> params.int8(v.optional)
@@ -439,7 +440,7 @@ sealed interface ByteParsers {
     }
     @ByteMarker
     class ListParams(val builder: ByteParsers, val excludeFromChains: Boolean, val stride: Int): Params {
-        override infix fun of(v: Val): ByteParsinatorHolder {
+        override infix fun ofType(v: Val): ByteParsinatorHolder {
             val params = ListParsers(builder, excludeFromChains, stride)
             return when(v) {
                 is ValByte -> params.int8(v.optional)
@@ -454,7 +455,7 @@ sealed interface ByteParsers {
     }
     @ByteMarker
     class ValueParams(val builder: ByteParsers, val excludeFromChains: Boolean, val requireAllBytes: Boolean, val stride: Int): Params {
-        override infix fun of(v: Val): ByteParsinatorHolder {
+        override infix fun ofType(v: Val): ByteParsinatorHolder {
             val params = ValueParsers(builder, excludeFromChains, requireAllBytes, stride)
             return when(v) {
                 is ValByte -> params.int8(v.optional)
@@ -470,7 +471,7 @@ sealed interface ByteParsers {
     }
     @ByteMarker
     class TableParams(val builder: ByteParsers, val excludeFromChains: Boolean): Params {
-        override infix fun of(v: Val): ByteParsinatorHolder {
+        override infix fun ofType(v: Val): ByteParsinatorHolder {
             val params = TableParsers(builder, excludeFromChains)
             return when(v) {
                 is ValStr -> params.str(v.optional)
@@ -482,7 +483,7 @@ sealed interface ByteParsers {
 
     @ByteMarker
     sealed interface Params {
-        infix fun of(v: Val): ByteParsinatorHolder
+        infix fun ofType(v: Val): ByteParsinatorHolder
     }
 
     @ByteMarker
