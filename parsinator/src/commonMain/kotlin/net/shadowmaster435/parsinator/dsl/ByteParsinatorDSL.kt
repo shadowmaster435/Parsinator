@@ -423,6 +423,10 @@ sealed interface ByteParsers {
     fun table(excludeFromChains: Boolean) = TableParams(this, excludeFromChains)
     infix fun Params.of(v: Val) = ofType(v)
 
+    fun a() {
+        array(1) of int8(false)
+    }
+
     @ByteMarker
     class ArrayParams(val builder: ByteParsers, val size: Int, val excludeFromChains: Boolean, val stride: Int): Params {
         override infix fun ofType(v: Val): ByteParsinatorHolder {

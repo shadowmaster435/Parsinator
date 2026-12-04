@@ -19,9 +19,11 @@ class ManualByteParsinatorParser<T>(optional: Boolean, excludeFromChains: Boolea
         relock(parsinator) {
             error = parseFunc(parsinator)
         }
-        storage = held
-        finish(parsinator.bytes, start..parsinator.index)
-        storage = construct(parsinator)
+        if (error == null) {
+            storage = held
+            finish(parsinator.bytes, start..parsinator.index)
+            storage = construct(parsinator)
+        }
         return error
     }
 

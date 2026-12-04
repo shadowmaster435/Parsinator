@@ -9,8 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="Fix parameter names">
+    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="of is orange for an amazing reason">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ByteParsinatorDSL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ByteParsinatorDSL.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -540,7 +541,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="KDoc and manual parser" />
     <MESSAGE value="Chain exclusion parameters" />
     <MESSAGE value="Woops" />
     <MESSAGE value="Exits now support makes functions" />
@@ -565,7 +565,8 @@
     <MESSAGE value="Byte parsinator dsl" />
     <MESSAGE value="Remove test code" />
     <MESSAGE value="Fix parameter names" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix parameter names" />
+    <MESSAGE value="of is orange for an amazing reason" />
+    <option name="LAST_COMMIT_MESSAGE" value="of is orange for an amazing reason" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

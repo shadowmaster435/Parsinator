@@ -15,9 +15,11 @@ class ManualParsinatorParser(optional: Boolean, excludeFromChains: Boolean, priv
         relock(parsinator) {
             error = parseFunc(parsinator)
         }
-        storage = held
-        finish(parsinator.string, start..parsinator.index)
-        storage = construct(parsinator)
+        if (error == null) {
+            storage = held
+            finish(parsinator.string, start..parsinator.index)
+            storage = construct(parsinator)
+        }
         return error
     }
 
