@@ -9,14 +9,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="Fix manual parsers calling makes blocks even when an error is returned">
-      <change afterPath="$PROJECT_DIR$/parsinator/src/jvmMain/kotlin/Test.kt" afterDir="false" />
+    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="Fixed nested chains. Fixed branches not failing properly">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ByteParsinatorDSL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ByteParsinatorDSL.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/exception/ParsinatorParseException.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/exception/ParsinatorParseException.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/BranchParsinatorParser.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/BranchParsinatorParser.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/testNative/src/nativeMain/kotlin/Main.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/WhitespaceParsinatorParser.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/WhitespaceParsinatorParser.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/standard/ChainByteParsinatorParser.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/bytes/standard/ChainByteParsinatorParser.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsePointTree.kt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,50 +98,50 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "CidrDebugProfileConversion": "true",
-    "CidrDebugProfileConversion262": "true",
-    "Gradle.Build Parsinator.executor": "Run",
-    "Gradle.Building Kotlin artifacts for KonanApp.executor": "Run",
-    "Gradle.Building Kotlin artifacts for testNative[linuxX64].executor": "Run",
-    "Gradle.Parsinator [:MainKt.main()].executor": "Run",
-    "Gradle.Parsinator [:test:test.MainKt.main()].executor": "Run",
-    "Gradle.Parsinator [allMetadataJar].executor": "Run",
-    "Gradle.Parsinator [assemble].executor": "Run",
-    "Gradle.Parsinator [build].executor": "Run",
-    "Gradle.Parsinator [createLibs].executor": "Run",
-    "Gradle.Parsinator [linkDebugSharedNativeLinux].executor": "Run",
-    "Gradle.Parsinator [linkReleaseSharedNativeLinux].executor": "Run",
-    "Gradle.Parsinator [linuxX64Binaries].executor": "Run",
-    "Gradle.Parsinator [linuxX64MainKlibrary].executor": "Run",
-    "Gradle.Parsinator [nativeLinuxBinaries].executor": "Run",
-    "Gradle.Parsinator [nativeLinuxMainKlibrary].executor": "Run",
-    "Gradle.parsinator.Parsinator [jvm] (1).executor": "Run",
-    "Gradle.parsinator.Parsinator [jvm].executor": "Run",
-    "Gradle.parsinator.Test [jvm].executor": "Debug",
-    "Kotlin.Run.executor": "Run",
-    "Kotlin/Native Application.testNative[linuxX64].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/shadowmaste435/IdeaProjects/Parsinator/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl",
-    "node.js.detected.package.jshint": "true",
-    "node.js.selected.package.jshint": "",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.16113281",
-    "project.structure.side.proportion": "0.60722613",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "preferences.lookFeel"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;CidrDebugProfileConversion262&quot;: &quot;true&quot;,
+    &quot;Gradle.Build Parsinator.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Building Kotlin artifacts for KonanApp.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Building Kotlin artifacts for testNative[linuxX64].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [:MainKt.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [:test:test.MainKt.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [allMetadataJar].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [assemble].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [createLibs].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [linkDebugSharedNativeLinux].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [linkReleaseSharedNativeLinux].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [linuxX64Binaries].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [linuxX64MainKlibrary].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [nativeLinuxBinaries].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Parsinator [nativeLinuxMainKlibrary].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.parsinator.Parsinator [jvm] (1).executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.parsinator.Parsinator [jvm].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.parsinator.Test [jvm].executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.Run.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin/Native Application.testNative[linuxX64].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/shadowmaste435/IdeaProjects/Parsinator/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.16113281&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.60722613&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl" />
@@ -521,8 +518,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Woops" />
-    <MESSAGE value="Exits now support makes functions" />
     <MESSAGE value="Template wrapper" />
     <MESSAGE value="Parse now returns result, fixed use" />
     <MESSAGE value="Makes functions now work in nested blocks" />
@@ -546,7 +541,9 @@
     <MESSAGE value="Fix parameter names" />
     <MESSAGE value="of is orange for an amazing reason" />
     <MESSAGE value="Fix manual parsers calling makes blocks even when an error is returned" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix manual parsers calling makes blocks even when an error is returned" />
+    <MESSAGE value="Fixed nested chains and branches not failing properly" />
+    <MESSAGE value="Fixed nested chains. Fixed branches not failing properly" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed nested chains. Fixed branches not failing properly" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

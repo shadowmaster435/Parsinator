@@ -1,10 +1,6 @@
 package net.shadowmaster435.parsinator.parser.bytes.standard
 
 import net.shadowmaster435.parsinator.ByteParsinator
-import net.shadowmaster435.parsinator.Parsinator
-import net.shadowmaster435.parsinator.parser.AbstractParsinatorParser
-import net.shadowmaster435.parsinator.parser.WhitespaceParsinatorParser
-import net.shadowmaster435.parsinator.parser.WrapperParsinatorParser
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType

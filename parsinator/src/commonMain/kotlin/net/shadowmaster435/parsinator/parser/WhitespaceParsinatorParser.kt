@@ -11,12 +11,9 @@ class WhitespaceParsinatorParser(
     override fun shouldParse(parsinator: Parsinator) = parsinator.char?.let{ WHITESPACE.matches(it.toString())} ?: false
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
-        while (true) {
-            if (parsinator.eof || !WHITESPACE.matches(parsinator.char.toString())) {
-                return null
-            }
-            relock(parsinator) {parsinator.inc()}
-        }
+        while (!parsinator.eof || parsinator.char?.let{ WHITESPACE.matches(it.toString())} ?: true)
+            parsinator.inc()
+        return null
     }
     companion object {
         @JvmField val WHITESPACE = Regex("\\s")
