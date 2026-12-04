@@ -16,7 +16,6 @@ class ParsinatorParseException(string: String, error: ParsinatorError) : Excepti
             return "$atString\nFailed to parse string with error '${error.type.message}'"
         }
         fun String.indexToLineColumn(index: Int): Pair<Int, Int> {
-            if (index !in indices) throw IndexOutOfBoundsException("Index $index out of string bounds")
             var currentIndex = index
             var line = 0
             var column = 0

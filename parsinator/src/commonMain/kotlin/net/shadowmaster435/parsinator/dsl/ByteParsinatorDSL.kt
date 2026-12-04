@@ -85,10 +85,7 @@ open class ByteParsinatorBuilder protected constructor(protected val isRoot: Boo
             ChainByteParsinatorParser(
                 optional, excludeFromChains,
                 *buildList {
-                    for (holder in builder.entries) {
-                        this@ByteParsinatorBuilder.entries.add(holder)
-                        add(holder.parser)
-                    }
+                    for (holder in builder.entries) add(holder.parser)
                 }.toTypedArray()
             )
         )
@@ -125,10 +122,7 @@ open class ByteParsinatorBuilder protected constructor(protected val isRoot: Boo
             ChainByteParsinatorParser(
                 optional, excludeFromChains,
                 *buildList {
-                    for (holder in builder.entries) {
-                        this@ByteParsinatorBuilder.entries.add(holder)
-                        add(holder.parser)
-                    }
+                    for (holder in builder.entries) add(holder.parser)
                 }.toTypedArray()
             )
         ).checkRoot()

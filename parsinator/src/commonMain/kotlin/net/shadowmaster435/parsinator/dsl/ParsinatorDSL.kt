@@ -89,10 +89,7 @@ open class ParsinatorBuilder protected constructor(protected val isRoot: Boolean
             ChainParsinatorParser(
                 optional, excludeFromChains,
                 *buildList {
-                    for (holder in builder.entries) {
-                        this@ParsinatorBuilder.entries.add(holder)
-                        add(holder.parser)
-                    }
+                    for (holder in builder.entries) add(holder.parser)
                 }.toTypedArray()
             )
         )
@@ -129,10 +126,7 @@ open class ParsinatorBuilder protected constructor(protected val isRoot: Boolean
             ChainParsinatorParser(
                 optional, excludeFromChains,
                 *buildList {
-                    for (holder in builder.entries) {
-                        this@ParsinatorBuilder.entries.add(holder)
-                        add(holder.parser)
-                    }
+                    for (holder in builder.entries) add(holder.parser)
                 }.toTypedArray()
             )
         ).checkRoot()

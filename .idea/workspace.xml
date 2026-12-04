@@ -9,9 +9,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="of is orange for an amazing reason">
+    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="Fix manual parsers calling makes blocks even when an error is returned">
+      <change afterPath="$PROJECT_DIR$/parsinator/src/jvmMain/kotlin/Test.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ByteParsinatorDSL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ByteParsinatorDSL.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/exception/ParsinatorParseException.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/exception/ParsinatorParseException.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/BranchParsinatorParser.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/BranchParsinatorParser.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/testNative/src/nativeMain/kotlin/Main.kt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,49 +101,50 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;CidrDebugProfileConversion262&quot;: &quot;true&quot;,
-    &quot;Gradle.Build Parsinator.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Building Kotlin artifacts for KonanApp.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Building Kotlin artifacts for testNative[linuxX64].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [:MainKt.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [:test:test.MainKt.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [allMetadataJar].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [assemble].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [createLibs].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [linkDebugSharedNativeLinux].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [linkReleaseSharedNativeLinux].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [linuxX64Binaries].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [linuxX64MainKlibrary].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [nativeLinuxBinaries].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Parsinator [nativeLinuxMainKlibrary].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.parsinator.Parsinator [jvm] (1).executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.parsinator.Parsinator [jvm].executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.Run.executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin/Native Application.testNative[linuxX64].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/shadowmaste435/IdeaProjects/Parsinator/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.16113281&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.60722613&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "CidrDebugProfileConversion": "true",
+    "CidrDebugProfileConversion262": "true",
+    "Gradle.Build Parsinator.executor": "Run",
+    "Gradle.Building Kotlin artifacts for KonanApp.executor": "Run",
+    "Gradle.Building Kotlin artifacts for testNative[linuxX64].executor": "Run",
+    "Gradle.Parsinator [:MainKt.main()].executor": "Run",
+    "Gradle.Parsinator [:test:test.MainKt.main()].executor": "Run",
+    "Gradle.Parsinator [allMetadataJar].executor": "Run",
+    "Gradle.Parsinator [assemble].executor": "Run",
+    "Gradle.Parsinator [build].executor": "Run",
+    "Gradle.Parsinator [createLibs].executor": "Run",
+    "Gradle.Parsinator [linkDebugSharedNativeLinux].executor": "Run",
+    "Gradle.Parsinator [linkReleaseSharedNativeLinux].executor": "Run",
+    "Gradle.Parsinator [linuxX64Binaries].executor": "Run",
+    "Gradle.Parsinator [linuxX64MainKlibrary].executor": "Run",
+    "Gradle.Parsinator [nativeLinuxBinaries].executor": "Run",
+    "Gradle.Parsinator [nativeLinuxMainKlibrary].executor": "Run",
+    "Gradle.parsinator.Parsinator [jvm] (1).executor": "Run",
+    "Gradle.parsinator.Parsinator [jvm].executor": "Run",
+    "Gradle.parsinator.Test [jvm].executor": "Debug",
+    "Kotlin.Run.executor": "Run",
+    "Kotlin/Native Application.testNative[linuxX64].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/shadowmaste435/IdeaProjects/Parsinator/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.16113281",
+    "project.structure.side.proportion": "0.60722613",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "preferences.lookFeel"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl" />
@@ -160,14 +166,14 @@
       <recent name="net.shadowmaster435.parsinator.bytes" />
     </key>
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
+      <recent name="net.shadowmaster435.parsinator" />
       <recent name="net.shadowmaster435.parsinator.parser.text" />
       <recent name="net.shadowmaster435.parsinator.parser.bytes.single" />
       <recent name="net.shadowmaster435.parsinator.util" />
-      <recent name="net.shadowmaster435.parsinator" />
       <recent name="test" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Parsinator [assemble]">
+  <component name="RunManager" selected="Gradle.parsinator.Test [jvm]">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="com.example.Parsinator.nativeTest" />
       <method v="2">
@@ -297,31 +303,6 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="Parsinator [build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value="build" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
     <configuration name="Parsinator [linkReleaseSharedNativeLinux]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -372,31 +353,6 @@
       <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
-    <configuration name="parsinator.Parsinator [jvm] (1)" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$/parsinator" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="-DmainClass=net.shadowmaster435.parsinator.ParsinatorKt --quiet" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":parsinator:jvmRun" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
     <configuration name="parsinator.Parsinator [jvm]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -428,6 +384,31 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$/parsinator" />
         <option name="externalSystemIdString" value="GRADLE" />
         <option name="scriptParameters" value="-DmainClass=net.shadowmaster435.parsinator.ParsinatorKt --quiet" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":parsinator:jvmRun" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
+    <configuration name="parsinator.Test [jvm]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/parsinator" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="-DmainClass=TestKt --quiet" />
         <option name="taskDescriptions">
           <list />
         </option>
@@ -492,8 +473,7 @@
     </configuration>
     <list>
       <item itemvalue="Application.Test" />
-      <item itemvalue="Gradle.Parsinator [build]" />
-      <item itemvalue="Gradle.parsinator.Parsinator [jvm] (1)" />
+      <item itemvalue="Gradle.parsinator.Test [jvm]" />
       <item itemvalue="Gradle.parsinator.Parsinator [jvm]" />
       <item itemvalue="Gradle.Parsinator [linkReleaseSharedNativeLinux]" />
       <item itemvalue="Gradle.Parsinator [allMetadataJar]" />
@@ -501,9 +481,9 @@
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.parsinator.Test [jvm]" />
         <item itemvalue="Gradle.Parsinator [assemble]" />
         <item itemvalue="Gradle.Parsinator [allMetadataJar]" />
-        <item itemvalue="Gradle.parsinator.Parsinator [jvm] (1)" />
         <item itemvalue="Gradle.parsinator.Parsinator [jvm]" />
         <item itemvalue="Gradle.Parsinator [linkReleaseSharedNativeLinux]" />
       </list>
@@ -512,7 +492,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
       </set>
     </attachedChunks>
   </component>
@@ -541,7 +521,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Chain exclusion parameters" />
     <MESSAGE value="Woops" />
     <MESSAGE value="Exits now support makes functions" />
     <MESSAGE value="Template wrapper" />
@@ -566,7 +545,8 @@
     <MESSAGE value="Remove test code" />
     <MESSAGE value="Fix parameter names" />
     <MESSAGE value="of is orange for an amazing reason" />
-    <option name="LAST_COMMIT_MESSAGE" value="of is orange for an amazing reason" />
+    <MESSAGE value="Fix manual parsers calling makes blocks even when an error is returned" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix manual parsers calling makes blocks even when an error is returned" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
