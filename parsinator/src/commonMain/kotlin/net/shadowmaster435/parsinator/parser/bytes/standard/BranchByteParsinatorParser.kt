@@ -22,7 +22,8 @@ class BranchByteParsinatorParser(
         start = parsinator.index
         var error: ParsinatorErrorType? = null
         while (true) {
-            if (index >= branches.size) return error
+            if (index >= branches.size)
+                return error ?: ParsinatorErrorType.BRANCH_FAIL
             val entry = branches[index]
             if (entry.shouldParse(parsinator)) {
                 val parsed = entry.parse(parsinator)
