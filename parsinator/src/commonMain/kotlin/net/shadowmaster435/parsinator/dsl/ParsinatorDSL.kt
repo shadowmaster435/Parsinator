@@ -10,6 +10,7 @@ import net.shadowmaster435.parsinator.parser.SkipParsinatorParser
 import net.shadowmaster435.parsinator.parser.RecursiveParsinatorParser
 import net.shadowmaster435.parsinator.parser.RepeatParsinatorParser
 import net.shadowmaster435.parsinator.parser.TokenParsinatorParser
+import net.shadowmaster435.parsinator.parser.UntilParsinatorParser
 import net.shadowmaster435.parsinator.parser.WhitespaceParsinatorParser
 import net.shadowmaster435.parsinator.parser.WrapperParsinatorParser
 import net.shadowmaster435.parsinator.util.ParsinatorConstructor
@@ -41,8 +42,6 @@ open class ParsinatorBuilder protected constructor(protected val isRoot: Boolean
     @JvmField protected val entries = mutableListOf<ParsinatorHolder>()
     @JvmField protected val handlerEntries = mutableListOf<ParsinatorHolder>()
     @JvmField protected var rootEntry: ParsinatorHolder? = null
-    fun template(init: @Marker ParsinatorBuilder.() -> Unit) =
-        ParsinatorTemplate(init)
     private fun ParsinatorHolder.checkRoot(): ParsinatorHolder {
         this@ParsinatorBuilder.entries.add(this)
         this@ParsinatorBuilder.handlerEntries.add(this)
@@ -95,24 +94,13 @@ open class ParsinatorBuilder protected constructor(protected val isRoot: Boolean
         )
     }
 
-    private fun until(first: String, vararg others: String): ParsinatorHolder {
-        val stops = arrayOf(first) + others
-        return manual(false) { p ->
-            val start = p.index
-            while (!p.eof && stops.none { p.string.startsWith(it, p.index) }) p.inc()
-            if (p.eof || !p.string.startsWith(stops[0], p.index))
-                return@manual ParsinatorErrorType.UNTIL_EOF
-            held = p.string.substring(start, p.index)
-            null
-        }
+    protected open fun until(optional: Boolean, excludeFromChains: Boolean = false, stops: List<String>): ParsinatorHolder {
+        if (stops.isEmpty()) throw IllegalArgumentException("stops must contain at least one entry")
+        return ParsinatorHolder(
+            UntilParsinatorParser(stops, optional, excludeFromChains)
+        ).checkRoot()
     }
-    protected fun until(stop: Char) = manual(false) {
-        val start = it.index
-        while (!it.eof && it.char != stop) it.inc()
-        if (it.eof) return@manual ParsinatorErrorType.UNTIL_EOF
-        held = it.string.substring(start, it.index)
-        null
-    }
+
 
     /**
      * Simply uses a template defined elsewhere or by [template] best thought as a function call for parsers.
@@ -334,6 +322,17 @@ class BranchParsinatorBuilder private constructor(isRoot: Boolean = false): Pars
         return v
     }
 
+    override fun until(
+        optional: Boolean,
+        excludeFromChains: Boolean,
+        stops: List<String>
+    ): ParsinatorHolder {
+        check()
+        val v = super.until(optional, excludeFromChains, stops)
+        v.parser.optional = false
+        return v
+    }
+
     override fun use(template: ParsinatorTemplate): ParsinatorHolder {
         check()
         val v = super.use(template)
@@ -493,6 +492,15 @@ class RepeatingParsinatorBuilder private constructor(isRoot: Boolean = false): P
         check()
         return super.repeatingChain(optional, excludeFromChains, init)
     }
+    override fun until(
+        optional: Boolean,
+        excludeFromChains: Boolean,
+        stops: List<String>
+    ): ParsinatorHolder {
+        check()
+        return super.until(optional, excludeFromChains, stops)
+    }
+
     override fun chain(
         optional: Boolean,
         excludeFromChains: Boolean,

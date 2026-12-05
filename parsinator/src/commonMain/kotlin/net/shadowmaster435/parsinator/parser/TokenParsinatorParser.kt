@@ -8,7 +8,6 @@ class TokenParsinatorParser(
     @JvmField val string: String,
     optional: Boolean,
     excludeFromChains: Boolean,
-
     val requiresSurroundingWhitespace: Boolean
 ) : AbstractParsinatorParser(optional, excludeFromChains) {
     override fun shouldParse(parsinator: Parsinator) = true
