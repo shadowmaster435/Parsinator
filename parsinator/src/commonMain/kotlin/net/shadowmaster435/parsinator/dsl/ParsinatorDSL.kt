@@ -95,6 +95,25 @@ open class ParsinatorBuilder protected constructor(protected val isRoot: Boolean
         )
     }
 
+    private fun until(first: String, vararg others: String): ParsinatorHolder {
+        val stops = arrayOf(first) + others
+        return manual(false) { p ->
+            val start = p.index
+            while (!p.eof && stops.none { p.string.startsWith(it, p.index) }) p.inc()
+            if (p.eof || !p.string.startsWith(stops[0], p.index))
+                return@manual ParsinatorErrorType.UNTIL_EOF
+            held = p.string.substring(start, p.index)
+            null
+        }
+    }
+    protected fun until(stop: Char) = manual(false) {
+        val start = it.index
+        while (!it.eof && it.char != stop) it.inc()
+        if (it.eof) return@manual ParsinatorErrorType.UNTIL_EOF
+        held = it.string.substring(start, it.index)
+        null
+    }
+
     /**
      * Simply uses a template defined elsewhere or by [template] best thought as a function call for parsers.
      */
