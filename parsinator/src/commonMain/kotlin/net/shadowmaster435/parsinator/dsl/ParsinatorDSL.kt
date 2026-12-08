@@ -100,6 +100,8 @@ open class ParsinatorBuilder protected constructor(protected val isRoot: Boolean
             UntilParsinatorParser(stops, optional, excludeFromChains)
         ).checkRoot()
     }
+    protected fun until(optional: Boolean, excludeFromChains: Boolean, vararg stops: String) =
+        until(optional, excludeFromChains, stops.toList())
 
 
     /**

@@ -10,10 +10,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="Until parsers">
-      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/UntilParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/ExpressionParsinatorParser.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ListReference.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/MutableNestList.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/MutableNestedList.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/NestedListEntry.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/NestedListIterator.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/TokenParsinatorParser.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/TokenParsinatorParser.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsinatorErrorType.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsinatorErrorType.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -156,18 +161,18 @@
       <recent name="$PROJECT_DIR$/src/commonMain/kotlin" />
     </key>
     <key name="CopyKotlinDeclarationDialog.RECENTS_KEY">
+      <recent name="net.shadowmaster435.parsinator.util.nested" />
       <recent name="net.shadowmaster435.parsinator.parser.bytes.standard" />
       <recent name="net.shadowmaster435.parsinator.parser.bytes" />
       <recent name="net.shadowmaster435.parsinator.parser.bytes.array" />
       <recent name="net.shadowmaster435.parsinator.util" />
-      <recent name="net.shadowmaster435.parsinator.bytes" />
     </key>
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
+      <recent name="net.shadowmaster435.parsinator.util.nested" />
       <recent name="net.shadowmaster435.parsinator" />
       <recent name="net.shadowmaster435.parsinator.parser.text" />
       <recent name="net.shadowmaster435.parsinator.parser.bytes.single" />
       <recent name="net.shadowmaster435.parsinator.util" />
-      <recent name="test" />
     </key>
   </component>
   <component name="RunManager" selected="Gradle.Parsinator [assemble]">
