@@ -1,6 +1,7 @@
 package net.shadowmaster435.parsinator.util.nested
 
 import net.shadowmaster435.parsinator.util.Stack
+import kotlin.jvm.JvmName
 
 @Suppress("unused")
 abstract class AbstractMutableNestedList<T>: AbstractNestedList<T>() {
@@ -56,12 +57,6 @@ abstract class AbstractMutableNestedList<T>: AbstractNestedList<T>() {
     //region goto
     @Suppress("UNCHECKED_CAST")
     open fun goto(vararg path: Int) {
-        var list = rootList
-        path.forEach {list = MutableNestList(list[it] as MutableList<Any?>) }
-        currentPath = path.toMutableList()
-    }
-    @Suppress("UNCHECKED_CAST")
-    open fun goto(path: IntArray) {
         var list = rootList
         path.forEach {list = MutableNestList(list[it] as MutableList<Any?>) }
         currentPath = path.toMutableList()

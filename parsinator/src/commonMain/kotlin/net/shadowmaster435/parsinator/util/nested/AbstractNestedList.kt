@@ -88,18 +88,6 @@ abstract class AbstractNestedList<T> {
         return null
     }
     @Suppress("UNCHECKED_CAST")
-    open fun getAt(path: IntArray): NestedListEntry<T>? {
-        var list = rootList
-        path.forEachIndexed {i, it ->
-            val v = list.getOrNull(it)
-            val lst = v as? MutableList<Any?>
-            if (lst != null) list = MutableNestList(lst)
-            if (i == path.size - 1) return NestedListEntry(v)
-        }
-        return null
-    }
-
-    @Suppress("UNCHECKED_CAST")
     open fun getAt(path: List<Int>): NestedListEntry<T>? {
         var list = rootList
         path.forEachIndexed {i, it ->
@@ -122,14 +110,6 @@ abstract class AbstractNestedList<T> {
         return true
     }
     @Suppress("UNCHECKED_CAST")
-    open fun hasPath(path: IntArray): Boolean {
-        var list = rootList
-        path.forEachIndexed {i, it -> list =
-            MutableNestList(list.getOrNull(it) as? MutableList<Any?> ?: return i == path.size - 1)
-        }
-        return true
-    }
-    @Suppress("UNCHECKED_CAST")
     open fun hasPath(path: List<Int>): Boolean {
         var list = rootList
         path.forEachIndexed {i, it -> list =
@@ -140,14 +120,6 @@ abstract class AbstractNestedList<T> {
 
     @Suppress("UNCHECKED_CAST")
     open fun isListAt(vararg path: Int): Boolean {
-        var list = rootList
-        path.forEachIndexed {i, it -> list =
-            MutableNestList(list.getOrNull(it) as? MutableList<Any?> ?: return false)
-        }
-        return true
-    }
-    @Suppress("UNCHECKED_CAST")
-    open fun isListAt(path: IntArray): Boolean {
         var list = rootList
         path.forEachIndexed {i, it -> list =
             MutableNestList(list.getOrNull(it) as? MutableList<Any?> ?: return false)
