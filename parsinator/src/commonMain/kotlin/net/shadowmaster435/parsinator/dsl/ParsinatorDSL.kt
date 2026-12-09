@@ -4,6 +4,7 @@ import net.shadowmaster435.parsinator.Parsinator
 import net.shadowmaster435.parsinator.parser.AbstractParsinatorParser
 import net.shadowmaster435.parsinator.parser.BranchParsinatorParser
 import net.shadowmaster435.parsinator.parser.ChainParsinatorParser
+import net.shadowmaster435.parsinator.parser.ExpressionParsinatorParser
 import net.shadowmaster435.parsinator.parser.ManualParsinatorParser
 import net.shadowmaster435.parsinator.parser.NameParsinatorParser
 import net.shadowmaster435.parsinator.parser.SkipParsinatorParser
@@ -24,7 +25,7 @@ import kotlin.jvm.JvmSynthetic
 
 @DslMarker
 @Target(AnnotationTarget.CLASS, AnnotationTarget.TYPE)
-private annotation class Marker
+internal annotation class Marker
 
 @JvmInline
 @Marker
@@ -36,9 +37,20 @@ value class ParsinatorTemplate( // exists to prevent autocomplete from trying to
     ) = Parsinator(debugFlags, init)
 
 }
+class BuiltExpressionParser(
+    @JvmSynthetic @JvmField internal val groupStartParser: AbstractParsinatorParser,
+    @JvmSynthetic @JvmField internal val groupEndParser: AbstractParsinatorParser,
+    @JvmSynthetic @JvmField internal val unaryLeftParser: AbstractParsinatorParser,
+    @JvmSynthetic @JvmField internal val unaryRightParser: AbstractParsinatorParser,
+    @JvmSynthetic @JvmField internal val binaryParser: AbstractParsinatorParser,
+    @JvmSynthetic @JvmField internal val valueParser: AbstractParsinatorParser,
+    @JvmSynthetic @JvmField internal val identifierParser: AbstractParsinatorParser,
+    @JvmSynthetic @JvmField internal val terminateIf: ExpressionParsinatorParser.(Parsinator) -> Boolean
+)
+
 
 @Marker
-open class ParsinatorBuilder protected constructor(protected val isRoot: Boolean = false, protected val isTemplate: Boolean = false) {
+open class ParsinatorBuilder internal constructor(protected val isRoot: Boolean = false, protected val isTemplate: Boolean = false) {
     @JvmField protected val entries = mutableListOf<ParsinatorHolder>()
     @JvmField protected val handlerEntries = mutableListOf<ParsinatorHolder>()
     @JvmField protected var rootEntry: ParsinatorHolder? = null
@@ -48,7 +60,9 @@ open class ParsinatorBuilder protected constructor(protected val isRoot: Boolean
         if (this@ParsinatorBuilder.rootEntry == null) this@ParsinatorBuilder.rootEntry = this else this@ParsinatorBuilder.checkThrow()
         return this
     }
-
+    @JvmSynthetic internal fun getRoot() = rootEntry
+    @JvmSynthetic internal fun entries() = entries
+    @JvmSynthetic internal fun handlerEntries() = handlerEntries
     /**
      * Works exactly like a chain of if and else if statements would. Any sub parsers defined here will act as a branch.
      * Passes whatever the first successful branch's makes function returns to its own.
@@ -94,15 +108,45 @@ open class ParsinatorBuilder protected constructor(protected val isRoot: Boolean
         )
     }
 
-    protected open fun until(optional: Boolean, excludeFromChains: Boolean = false, stops: List<String>): ParsinatorHolder {
+    open fun until(optional: Boolean, excludeFromChains: Boolean = false, stops: List<String>): ParsinatorHolder {
         if (stops.isEmpty()) throw IllegalArgumentException("stops must contain at least one entry")
         return ParsinatorHolder(
             UntilParsinatorParser(stops, optional, excludeFromChains)
         ).checkRoot()
     }
-    protected fun until(optional: Boolean, excludeFromChains: Boolean, vararg stops: String) =
+    open fun until(optional: Boolean, excludeFromChains: Boolean, vararg stops: String) =
         until(optional, excludeFromChains, stops.toList())
 
+    /**
+     * A parser for doing things like parsing math expressions.
+     *
+     * terminateIf is run after every successful iteration if true is returned,
+     * iteration will stop and parsing will "succeed" (in context of chains and such).
+     *
+     * The first sub parser that succeeds and is valid in the current [state][ExpressionParsinatorParser.validState].
+     * will have what it's [makes][ParsinatorHolder.makes] function returns added to an internal list.
+     *
+     * Each sub parser is run in the following order
+     * - Group Start
+     * - Group End
+     * - Unary Left
+     * - Unary Right
+     * - Binary
+     * - Value
+     * - Identifier
+     *
+     * Use [updatePrecedence][ExpressionParsinatorParser.updatePrecedence] to update precedence for grouping purposes
+     *
+     * The lambda parameter of a [makes][ParsinatorHolder.makes] function
+     * is a [NestedList][net.shadowmaster435.parsinator.util.nested.NestedList]
+     */
+    open fun expression(optional: Boolean, excludeFromChains: Boolean = false, init: @Marker ExpressionParsinatorParser.() -> BuiltExpressionParser): ParsinatorHolder {
+        val builder = ExpressionParsinatorParser(optional, excludeFromChains)
+        builder.parent = this
+        builder.built = builder.init()
+        builder.parent = null
+        return ParsinatorHolder(builder).checkRoot()
+    }
 
     /**
      * Simply uses a template defined elsewhere or by [template] best thought as a function call for parsers.
@@ -432,6 +476,16 @@ class BranchParsinatorBuilder private constructor(isRoot: Boolean = false): Pars
         return v
     }
 
+    override fun expression(
+        optional: Boolean,
+        excludeFromChains: Boolean,
+        init: ExpressionParsinatorParser.() -> BuiltExpressionParser
+    ): ParsinatorHolder {
+        check()
+        val v = super.expression(optional, excludeFromChains, init)
+        v.parser.optional = false
+        return v
+    }
     companion object {
         @JvmSynthetic
         internal fun create(isRoot: Boolean = false) =
@@ -486,6 +540,16 @@ class RepeatingParsinatorBuilder private constructor(isRoot: Boolean = false): P
         check()
         return super.branch(optional, excludeFromChains, init)
     }
+
+    override fun expression(
+        optional: Boolean,
+        excludeFromChains: Boolean,
+        init: ExpressionParsinatorParser.() -> BuiltExpressionParser
+    ): ParsinatorHolder {
+        check()
+        return super.expression(optional, excludeFromChains, init)
+    }
+
     override fun repeatingChain(
         optional: Boolean,
         excludeFromChains: Boolean,
@@ -593,3 +657,67 @@ class ParsinatorHolder(@JvmSynthetic @JvmField internal val parser: AbstractPars
 }
 
 
+private class Proxy(val of: ParsinatorBuilder): ParsinatorBuilder() {
+    override fun branch(
+        optional: Boolean,
+        excludeFromChains: Boolean,
+        init: @Marker (BranchParsinatorBuilder.() -> Unit)
+    ) = of.branch(optional, excludeFromChains, init)
+
+    override fun chain(
+        optional: Boolean,
+        excludeFromChains: Boolean,
+        init: @Marker (ParsinatorBuilder.() -> Unit)
+    ) = of.chain(optional, excludeFromChains, init)
+
+    override fun expression(
+        optional: Boolean,
+        excludeFromChains: Boolean,
+        init: ExpressionParsinatorParser.() -> BuiltExpressionParser
+    ) = of.expression(optional, excludeFromChains, init)
+    override fun manual(
+        optional: Boolean,
+        canParse: (parsinator: Parsinator) -> Boolean,
+        excludeFromChains: Boolean,
+        parseFunc: ManualParsinatorParser.(parsinator: Parsinator) -> ParsinatorErrorType?
+    ) = of.manual(optional, canParse, excludeFromChains, parseFunc)
+
+    override fun name(
+        optional: Boolean,
+        allowedCharacters: Regex,
+        cannotStartWith: Regex?,
+        excludeFromChains: Boolean,
+        canBeEmpty: Boolean
+    ) = of.name(optional, allowedCharacters, cannotStartWith, excludeFromChains, canBeEmpty)
+
+    override fun recurse(
+        optional: Boolean,
+        shouldIncreaseDepth: (parsinator: Parsinator) -> Boolean,
+        shouldDecreaseDepth: (parsinator: Parsinator) -> Boolean,
+        excludeFromChains: Boolean,
+        subParser: @Marker (RecursiveParsinatorBuilder.() -> Unit)
+    ) = of.recurse(optional, shouldIncreaseDepth, shouldDecreaseDepth, excludeFromChains, subParser)
+
+    override fun repeating(
+        optional: Boolean,
+        canBeEmpty: Boolean,
+        excludeFromChains: Boolean,
+        init: @Marker (RepeatingParsinatorBuilder.() -> Unit)
+    ) = of.repeating(optional, canBeEmpty, excludeFromChains, init)
+
+    override fun token(
+        optional: Boolean,
+        string: String,
+        requiresSurroundingWhitespace: Boolean,
+        excludeFromChains: Boolean
+    ) = of.token(optional, string, requiresSurroundingWhitespace, excludeFromChains)
+
+    override fun until(optional: Boolean, excludeFromChains: Boolean, stops: List<String>) =
+        of.until(optional, excludeFromChains, stops)
+
+    override fun until(optional: Boolean, excludeFromChains: Boolean, vararg stops: String) =
+        of.until(optional, excludeFromChains, *stops)
+
+    override fun use(template: ParsinatorTemplate) = of.use(template)
+    override fun whitespace(optional: Boolean) = of.whitespace(optional)
+}

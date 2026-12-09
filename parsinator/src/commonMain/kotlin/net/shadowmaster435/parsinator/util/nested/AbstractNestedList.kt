@@ -1,0 +1,166 @@
+package net.shadowmaster435.parsinator.util.nested
+
+@Suppress("unused")
+abstract class AbstractNestedList<T> {
+    protected abstract val rootList: List<Any?>
+    @Suppress("UNCHECKED_CAST")
+    protected open fun iter(list: List<*>, consumer: (T) -> Unit) {
+        list.forEach {
+            if (it is MutableNestList) iter(list, consumer)
+            else consumer(it as T)
+        }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    protected open fun iterPath(list: List<*>, path: List<Int>, consumer: (T, List<Int>) -> Unit) {
+        list.forEachIndexed { i, it ->
+            if (it is MutableNestList) iterPath(list, path + i, consumer)
+            else consumer(it as T, path + i)
+        }
+    }
+
+    open fun flatForEach(consumer: (T) -> Unit) = iter(rootList, consumer)
+    open fun flatForEach(consumer: (obj: T, path: List<Int>) -> Unit) = iterPath(rootList, listOf(), consumer)
+
+    open fun rootCopy() = rootList.toList()
+
+    open fun flatten() = buildList {
+        flatForEach {add(it)}
+    }
+
+    //region Finders
+    open fun flatFind(predicate: (T) -> Boolean): T? {
+        var result: T? = null
+        flatForEach {
+            if (predicate(it)) {
+                result = it
+                return@flatForEach
+            }
+        }
+        return result
+    }
+    open fun pathOf(v: T): List<Int>? {
+        var result: List<Int>? = null
+        flatForEach { obj, path ->
+            if (obj == v) {
+                result = path
+                return@flatForEach
+            }
+        }
+        return result
+    }
+    open fun pathsOf(predicate: (T) -> Boolean) = buildList {
+        flatForEach { obj, path ->
+            if (predicate(obj)) add(path)
+        }
+    }
+
+    open fun firstPathOf(predicate: (T) -> Boolean): List<Int>? {
+        var result: List<Int>? = null
+        flatForEach { obj, path ->
+            if (predicate(obj)) {
+                result = path
+                return@flatForEach
+            }
+        }
+        return result
+    }
+    open fun lastPathOf(predicate: (T) -> Boolean): List<Int>? {
+        var result: List<Int>? = null
+        flatForEach { obj, path ->
+            if (predicate(obj)) result = path
+        }
+        return result
+    }
+    //endregion
+
+
+    //region getAt
+    @Suppress("UNCHECKED_CAST")
+    open fun getAt(vararg path: Int): NestedListEntry<T>? {
+        var list = rootList
+        path.forEachIndexed {i, it ->
+            val v = list.getOrNull(it)
+            val lst = v as? MutableList<Any?>
+            if (lst != null) list = MutableNestList(lst)
+            if (i == path.size - 1) return NestedListEntry(v)
+        }
+        return null
+    }
+    @Suppress("UNCHECKED_CAST")
+    open fun getAt(path: IntArray): NestedListEntry<T>? {
+        var list = rootList
+        path.forEachIndexed {i, it ->
+            val v = list.getOrNull(it)
+            val lst = v as? MutableList<Any?>
+            if (lst != null) list = MutableNestList(lst)
+            if (i == path.size - 1) return NestedListEntry(v)
+        }
+        return null
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    open fun getAt(path: List<Int>): NestedListEntry<T>? {
+        var list = rootList
+        path.forEachIndexed {i, it ->
+            val v = list.getOrNull(it)
+            val lst = v as? MutableList<Any?>
+            if (lst != null) list = MutableNestList(lst)
+            if (i == path.size - 1) return NestedListEntry(v)
+        }
+        return null
+    }
+    //endregion
+
+    //region Checks
+    @Suppress("UNCHECKED_CAST")
+    open fun hasPath(vararg path: Int): Boolean {
+        var list = rootList
+        path.forEachIndexed {i, it -> list =
+            MutableNestList(list.getOrNull(it) as? MutableList<Any?> ?: return i == path.size - 1)
+        }
+        return true
+    }
+    @Suppress("UNCHECKED_CAST")
+    open fun hasPath(path: IntArray): Boolean {
+        var list = rootList
+        path.forEachIndexed {i, it -> list =
+            MutableNestList(list.getOrNull(it) as? MutableList<Any?> ?: return i == path.size - 1)
+        }
+        return true
+    }
+    @Suppress("UNCHECKED_CAST")
+    open fun hasPath(path: List<Int>): Boolean {
+        var list = rootList
+        path.forEachIndexed {i, it -> list =
+            MutableNestList(list.getOrNull(it) as? MutableList<Any?> ?: return i == path.size - 1)
+        }
+        return true
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    open fun isListAt(vararg path: Int): Boolean {
+        var list = rootList
+        path.forEachIndexed {i, it -> list =
+            MutableNestList(list.getOrNull(it) as? MutableList<Any?> ?: return false)
+        }
+        return true
+    }
+    @Suppress("UNCHECKED_CAST")
+    open fun isListAt(path: IntArray): Boolean {
+        var list = rootList
+        path.forEachIndexed {i, it -> list =
+            MutableNestList(list.getOrNull(it) as? MutableList<Any?> ?: return false)
+        }
+        return true
+    }
+    @Suppress("UNCHECKED_CAST")
+    open fun isListAt(path: List<Int>): Boolean {
+        var list = rootList
+        path.forEachIndexed {i, it -> list =
+            MutableNestList(list.getOrNull(it) as? MutableList<Any?> ?: return false)
+        }
+        return true
+    }
+    //endregion
+}

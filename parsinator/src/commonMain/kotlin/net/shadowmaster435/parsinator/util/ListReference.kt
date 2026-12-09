@@ -1,6 +1,8 @@
 package net.shadowmaster435.parsinator.util
 
-class ListReference<T>(private val list: List<T>) : List<T> {
+import kotlin.jvm.JvmSynthetic
+
+class ListReference<T>(@JvmSynthetic internal val list: List<T>) : List<T> {
     override val size get() = list.size
     override fun isEmpty() = list.isEmpty()
     override fun contains(element: T) = list.contains(element)

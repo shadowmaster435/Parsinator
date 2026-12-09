@@ -7,7 +7,7 @@ internal class MutableNestList(private val list: MutableList<Any?>) : MutableLis
     override fun contains(element: Any?) = list.contains(element)
     override fun iterator() = list.iterator()
     override fun containsAll(elements: Collection<Any?>) = list.containsAll(elements)
-    override fun get(index: Int) = list.get(index)
+    override fun get(index: Int) = list[index]
     override fun indexOf(element: Any?) = list.indexOf(element)
     override fun lastIndexOf(element: Any?) = list.lastIndexOf(element)
     override fun add(element: Any?) = list.add(element)
