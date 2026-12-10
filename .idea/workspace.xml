@@ -9,9 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="Fix name conflict resolution">
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsinatorErrorType.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/ParsinatorErrorType.kt" afterDir="false" />
+    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="Intentional error parser">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/AbstractNestedList.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/AbstractNestedList.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -190,7 +190,7 @@
       <recent name="net.shadowmaster435.parsinator.parser.text" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Parsinator [jvmSourcesJar]">
+  <component name="RunManager" selected="Gradle.Parsinator [assemble]">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="com.example.Parsinator.nativeTest" />
       <method v="2">
@@ -423,8 +423,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.Parsinator [jvmSourcesJar]" />
         <item itemvalue="Gradle.Parsinator [assemble]" />
+        <item itemvalue="Gradle.Parsinator [jvmSourcesJar]" />
         <item itemvalue="Gradle.Parsinator [dokkaGenerateHtml]" />
         <item itemvalue="Gradle.Parsinator [sourcesJar]" />
         <item itemvalue="Gradle.Parsinator [dokkaGenerateJavadoc]" />
@@ -463,7 +463,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Contextual data" />
     <MESSAGE value="Added empty name error type" />
     <MESSAGE value="Can be empty parameter for names" />
     <MESSAGE value="Recursive parsers now no longer require an initial recursion to start storing parsed data" />
@@ -488,7 +487,8 @@
     <MESSAGE value="Fixes" />
     <MESSAGE value="Update version naming scheme" />
     <MESSAGE value="Fix name conflict resolution" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix name conflict resolution" />
+    <MESSAGE value="Intentional error parser" />
+    <option name="LAST_COMMIT_MESSAGE" value="Intentional error parser" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
