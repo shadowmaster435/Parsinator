@@ -12,4 +12,5 @@ enum class ParsinatorErrorType(val message: String) {
     EMPTY_REPEAT("Repeat must contain at least one entry"),
     ILLEGAL_START_CHAR("Illegal start char"),
     EMPTY_NAME("Empty name"),
+    INTENTIONAL("Caused by error parser"),
 }

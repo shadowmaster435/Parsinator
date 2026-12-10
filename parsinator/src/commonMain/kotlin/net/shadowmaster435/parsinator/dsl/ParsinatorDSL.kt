@@ -201,6 +201,7 @@ open class ParsinatorBuilder internal constructor(protected val isRoot: Boolean 
             )
         ).checkRoot()
 
+    fun error() = manual(false) {ParsinatorErrorType.INTENTIONAL}
     /**
      * Return null for no error, passes [ManualParsinatorParser.held] to a makes function.
      * Incrementing [Parsinator.index] is not automatically incremented and must be handled.
