@@ -23,20 +23,16 @@ abstract class AbstractNestedList<T> {
     open fun flatForEach(consumer: (obj: T, path: List<Int>) -> Unit) = iterPath(rootList, listOf(), consumer)
 
     @Suppress("UNCHECKED_CAST")
-    open fun <O : Any> resolve(consumer: (listValue: T, lastResult: O?) -> O): O {
+    open fun <O : Any> resolve(consumer: (listValue: T, lastResult: O?, listEnd: Boolean) -> O): O {
         if (rootList.isEmpty()) throw IllegalStateException("cannot resolve an empty list")
         var i = 0
         fun subResolve(list: List<*>): O {
             var value: O? = null
             while (i < list.size) {
-                val entry = list[i]
-                if (entry is MutableNestList) {
-                    value = subResolve(entry)
-                    i++
-                } else {
-                    value = consumer(entry as T, value)
-                    i++
-                }
+                val entry = list[i++]
+                value =
+                    if (entry is MutableNestList) subResolve(entry)
+                    else consumer(entry as T, value, entry === (list.lastOrNull() ?: Any()))
             }
             return value ?: throw NullPointerException("Failed to resolve nested list.")
         }
