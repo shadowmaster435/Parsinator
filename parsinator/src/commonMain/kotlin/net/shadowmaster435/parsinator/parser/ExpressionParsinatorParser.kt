@@ -5,8 +5,6 @@ import net.shadowmaster435.parsinator.dsl.BuiltExpressionParser
 import net.shadowmaster435.parsinator.dsl.Marker
 import net.shadowmaster435.parsinator.dsl.ParsinatorBuilder
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
-import net.shadowmaster435.parsinator.util.Stack
-import net.shadowmaster435.parsinator.util.ext.popPeek
 import net.shadowmaster435.parsinator.util.nested.MutableNestedList
 import kotlin.jvm.JvmSynthetic
 
@@ -82,7 +80,7 @@ class ExpressionParsinatorParser internal constructor(
         return ParsinatorErrorType.EXPRESSION_FAIL
     }
 
-    fun finish(
+    fun build(
         groupStartParser: @Marker ParsinatorBuilder.() -> Unit,
         groupEndParser: @Marker ParsinatorBuilder.() -> Unit,
         unaryLeftParser: @Marker ParsinatorBuilder.() -> Unit,
