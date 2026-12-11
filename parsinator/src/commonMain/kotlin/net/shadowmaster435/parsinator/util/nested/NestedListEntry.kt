@@ -12,9 +12,8 @@ value class NestedListEntry<T>(private val v: Pair<T?, ListReference<*>?>) {
     val listValue get() = v.second
     val isList get() = listValue != null
 
-    @JvmSynthetic
-    internal fun wrap(fromList: List<*>) = object : AbstractNestedList<T>() {
-        override val rootList = fromList
+    fun wrap() = object : AbstractNestedList<T>() {
+        override val rootList = listValue ?: throw ClassCastException()
     }
 
     @Suppress("UNCHECKED_CAST")
