@@ -9,10 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="listEnd param replaced with &quot;next&quot; param">
+    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="separator parser">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/ExpressionParsinatorParser.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/ExpressionParsinatorParser.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/NestedListEntry.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/NestedListEntry.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -191,7 +190,7 @@
       <recent name="net.shadowmaster435.parsinator.parser.text" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Parsinator [jvmSourcesJar]">
+  <component name="RunManager" selected="Gradle.Parsinator [assemble]">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="com.example.Parsinator.nativeTest" />
       <method v="2">
@@ -424,8 +423,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.Parsinator [jvmSourcesJar]" />
         <item itemvalue="Gradle.Parsinator [assemble]" />
+        <item itemvalue="Gradle.Parsinator [jvmSourcesJar]" />
         <item itemvalue="Gradle.Parsinator [sourcesJar]" />
         <item itemvalue="Gradle.Parsinator [dokkaGenerateHtml]" />
         <item itemvalue="Gradle.Parsinator [dokkaGenerateJavadoc]" />
@@ -464,7 +463,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Fix typo and added missing relock check" />
     <MESSAGE value="Wip byte parsers" />
     <MESSAGE value="Finished current byte parsers" />
     <MESSAGE value="Minor code cleanup" />
@@ -489,7 +487,8 @@
     <MESSAGE value="Nested list resolve function" />
     <MESSAGE value="list end param for resolve functions" />
     <MESSAGE value="listEnd param replaced with &quot;next&quot; param" />
-    <option name="LAST_COMMIT_MESSAGE" value="listEnd param replaced with &quot;next&quot; param" />
+    <MESSAGE value="separator parser" />
+    <option name="LAST_COMMIT_MESSAGE" value="separator parser" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
