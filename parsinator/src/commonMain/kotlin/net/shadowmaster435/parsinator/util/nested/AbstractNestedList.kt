@@ -1,5 +1,7 @@
 package net.shadowmaster435.parsinator.util.nested
 
+import kotlin.jvm.JvmSynthetic
+
 @Suppress("unused")
 abstract class AbstractNestedList<T> {
     protected abstract val rootList: List<Any?>
@@ -23,12 +25,12 @@ abstract class AbstractNestedList<T> {
     open fun flatForEach(consumer: (obj: T, path: List<Int>) -> Unit) = iterPath(rootList, listOf(), consumer)
 
     @Suppress("UNCHECKED_CAST")
-    open fun <O : Any> resolve(consumer: Resolver.(listValue: T, lastResult: O?, next: NestedListEntry<T>?) -> O?): O {
-        val resolver = Resolver()
+    open fun <O : Any> resolve(consumer: Resolver<T>.(listValue: T, lastResult: O?) -> O?): O {
+        val resolver = Resolver<T>()
 
         if (rootList.isEmpty()) throw IllegalStateException("cannot resolve an empty list")
-        var i = 0
         fun subResolve(list: List<*>): O {
+            var i = 0
             var value: O? = null
             while (i < list.size) {
                 if (resolver.skip) {
@@ -37,13 +39,9 @@ abstract class AbstractNestedList<T> {
                     continue
                 }
                 val entry = list[i++]
-                val next = if (i + 1 < list.size)
-                    NestedListEntry<T>(list[i + 1])
-                else null
-
                 value =
                     if (entry is MutableNestList) subResolve(entry)
-                    else resolver.consumer(entry as T, value, next)
+                    else resolver.consumer(entry as T, value)
             }
             return value ?: throw NullPointerException("Failed to resolve nested list.")
         }
@@ -165,8 +163,14 @@ abstract class AbstractNestedList<T> {
         return true
     }
     //endregion
-    class Resolver internal constructor() {
+    class Resolver<T> internal constructor() {
         var skip = false
+        @JvmSynthetic internal var i = 0
+
+        @JvmSynthetic internal lateinit var currentList: List<*>
+        fun at(offset: Int) = currentList.getOrNull(i + offset)?.let {
+            NestedListEntry<T>(it)
+        }
     }
     companion object {
         fun <T> wrap(list: List<*>) = object : AbstractNestedList<T>() {
