@@ -5,6 +5,9 @@ import kotlin.jvm.JvmSynthetic
 @Suppress("unused")
 abstract class AbstractNestedList<T> {
     protected abstract val rootList: List<Any?>
+    protected open val flatSize get() = calcFlatSize()
+    open val rootSize get() = rootList.size
+
     @Suppress("UNCHECKED_CAST")
     protected open fun iter(list: List<*>, consumer: (T) -> Unit) {
         list.forEach {
@@ -20,7 +23,11 @@ abstract class AbstractNestedList<T> {
             else consumer(it as T, path + i)
         }
     }
-
+    protected open fun calcFlatSize(): Int {
+        var i = 0
+        flatForEach { _ -> i++ }
+        return i
+    }
     open fun flatForEach(consumer: (T) -> Unit) = iter(rootList, consumer)
     open fun flatForEach(consumer: (obj: T, path: List<Int>) -> Unit) = iterPath(rootList, listOf(), consumer)
 
@@ -173,6 +180,10 @@ abstract class AbstractNestedList<T> {
         }
     }
     companion object {
+        /**
+         * Make sure the list only contains a single type of object and/or nested lists of said object type
+         * or class casting exceptions will become a big concern.
+         */
         fun <T> wrap(list: List<*>) = object : AbstractNestedList<T>() {
             override val rootList = list
         }

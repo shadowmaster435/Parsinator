@@ -9,8 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="List wrapper">
+    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="replaced next param with resolver offset getter">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/AbstractMutableNestedList.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/AbstractMutableNestedList.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/AbstractNestedList.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/AbstractNestedList.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -464,7 +466,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="More parsers" />
     <MESSAGE value="Fix" />
     <MESSAGE value="Byte parsinator dsl" />
     <MESSAGE value="Remove test code" />
@@ -489,7 +490,8 @@
     <MESSAGE value="List entry wrapper" />
     <MESSAGE value="resolve skip" />
     <MESSAGE value="List wrapper" />
-    <option name="LAST_COMMIT_MESSAGE" value="List wrapper" />
+    <MESSAGE value="replaced next param with resolver offset getter" />
+    <option name="LAST_COMMIT_MESSAGE" value="replaced next param with resolver offset getter" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

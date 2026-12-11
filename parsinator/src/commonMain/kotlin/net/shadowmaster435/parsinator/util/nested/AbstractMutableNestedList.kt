@@ -1,7 +1,6 @@
 package net.shadowmaster435.parsinator.util.nested
 
 import net.shadowmaster435.parsinator.util.Stack
-import kotlin.jvm.JvmName
 
 @Suppress("unused")
 abstract class AbstractMutableNestedList<T>: AbstractNestedList<T>() {
@@ -12,10 +11,12 @@ abstract class AbstractMutableNestedList<T>: AbstractNestedList<T>() {
     protected open var needsRecaching = false
     protected open var cachedFlatSize = 0
 
-    open val rootSize get() = rootList.size
     open val currentSize get() = currentList.size
-    open val flatSize: Int get() {
-        if (needsRecaching) calcFlatSize()
+    override val flatSize: Int get() {
+        if (needsRecaching) {
+            needsRecaching = false
+            return calcFlatSize()
+        }
         return cachedFlatSize
     }
     open var depth = 0; protected set
@@ -47,13 +48,6 @@ abstract class AbstractMutableNestedList<T>: AbstractNestedList<T>() {
         currentList = listStack.peek()
         currentPath = currentPath.dropLast(1)
     }
-    protected fun calcFlatSize() {
-        var i = 0
-        needsRecaching = false
-        flatForEach { _ -> i++ }
-        cachedFlatSize = i
-    }
-
     //region goto
     @Suppress("UNCHECKED_CAST")
     open fun goto(vararg path: Int) {
