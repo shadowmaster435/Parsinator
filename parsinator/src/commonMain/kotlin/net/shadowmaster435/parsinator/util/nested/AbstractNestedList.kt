@@ -168,5 +168,9 @@ abstract class AbstractNestedList<T> {
     class Resolver internal constructor() {
         var skip = false
     }
-
+    companion object {
+        fun <T> wrap(list: List<*>) = object : AbstractNestedList<T>() {
+            override val rootList = list
+        }
+    }
 }
