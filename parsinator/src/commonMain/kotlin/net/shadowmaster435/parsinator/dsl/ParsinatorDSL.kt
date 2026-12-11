@@ -40,6 +40,7 @@ value class ParsinatorTemplate( // exists to prevent autocomplete from trying to
 class BuiltExpressionParser(
     @JvmSynthetic @JvmField internal val groupStartParser: AbstractParsinatorParser,
     @JvmSynthetic @JvmField internal val groupEndParser: AbstractParsinatorParser,
+    @JvmSynthetic @JvmField internal val separatorParser: AbstractParsinatorParser,
     @JvmSynthetic @JvmField internal val unaryLeftParser: AbstractParsinatorParser,
     @JvmSynthetic @JvmField internal val unaryRightParser: AbstractParsinatorParser,
     @JvmSynthetic @JvmField internal val binaryParser: AbstractParsinatorParser,
@@ -123,12 +124,16 @@ open class ParsinatorBuilder internal constructor(protected val isRoot: Boolean 
      * terminateIf is run after every successful iteration if true is returned,
      * iteration will stop and parsing will "succeed" (in context of chains and such).
      *
+     * Group start, Group end, and separator parsers makes blocks are called but their results
+     * are never used.
+     *
      * The first sub parser that succeeds and is valid in the current [state][ExpressionParsinatorParser.validState].
      * will have what it's [makes][ParsinatorHolder.makes] function returns added to an internal list.
      *
      * Each sub parser is run in the following order
      * - Group Start
      * - Group End
+     * - Separator
      * - Unary Left
      * - Unary Right
      * - Binary

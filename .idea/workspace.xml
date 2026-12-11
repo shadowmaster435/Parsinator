@@ -9,9 +9,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="list end param for resolve functions">
+    <list default="true" id="7e9237c6-7c05-4e50-9a15-8279b6ea1a10" name="Changes" comment="listEnd param replaced with &quot;next&quot; param">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/AbstractNestedList.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/util/nested/AbstractNestedList.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/dsl/ParsinatorDSL.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/ExpressionParsinatorParser.kt" beforeDir="false" afterPath="$PROJECT_DIR$/parsinator/src/commonMain/kotlin/net/shadowmaster435/parsinator/parser/ExpressionParsinatorParser.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -463,7 +464,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Recursive parsers now no longer require an initial recursion to start storing parsed data" />
     <MESSAGE value="Fix typo and added missing relock check" />
     <MESSAGE value="Wip byte parsers" />
     <MESSAGE value="Finished current byte parsers" />
@@ -488,7 +488,8 @@
     <MESSAGE value="Intentional error parser" />
     <MESSAGE value="Nested list resolve function" />
     <MESSAGE value="list end param for resolve functions" />
-    <option name="LAST_COMMIT_MESSAGE" value="list end param for resolve functions" />
+    <MESSAGE value="listEnd param replaced with &quot;next&quot; param" />
+    <option name="LAST_COMMIT_MESSAGE" value="listEnd param replaced with &quot;next&quot; param" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

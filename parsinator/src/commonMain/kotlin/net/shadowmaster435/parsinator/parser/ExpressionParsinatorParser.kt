@@ -27,6 +27,7 @@ class ExpressionParsinatorParser internal constructor(
 
     private val groupStartParser by lazy { built.groupStartParser }
     private val groupEndParser by lazy { built.groupEndParser }
+    private val separatorParser by lazy { built.separatorParser }
     private val unaryLeftParser by lazy { built.unaryLeftParser }
     private val unaryRightParser by lazy { built.unaryRightParser }
     private val binaryParser by lazy { built.binaryParser }
@@ -67,6 +68,10 @@ class ExpressionParsinatorParser internal constructor(
                     if (depth < 0 || expression.depth == 0) return ParsinatorErrorType.EXPRESSION_NEGATIVE_GROUP_DEPTH
                     else expression.decreaseDepth()
                 }
+                State.AFTER_SEPARATOR -> {
+                    expression.decreaseDepth()
+                    expression.increaseDepth()
+                }
                 else -> expression.add(current.second)
             }
             if (terminateIf(parsinator)) {
@@ -83,6 +88,7 @@ class ExpressionParsinatorParser internal constructor(
     fun build(
         groupStartParser: @Marker ParsinatorBuilder.() -> Unit,
         groupEndParser: @Marker ParsinatorBuilder.() -> Unit,
+        separatorParser: @Marker ParsinatorBuilder.() -> Unit,
         unaryLeftParser: @Marker ParsinatorBuilder.() -> Unit,
         unaryRightParser: @Marker ParsinatorBuilder.() -> Unit,
         binaryParser: @Marker ParsinatorBuilder.() -> Unit,
@@ -103,6 +109,7 @@ class ExpressionParsinatorParser internal constructor(
         return BuiltExpressionParser(
             build(groupStartParser),
             build(groupEndParser),
+            build(separatorParser),
             build(unaryLeftParser),
             build(unaryRightParser),
             build(binaryParser),
@@ -120,6 +127,8 @@ class ExpressionParsinatorParser internal constructor(
         attempt(groupStartParser, State.AFTER_GROUP_START) ?: return Triple(null, groupStartParser.storage, State.AFTER_GROUP_START)
         parsinator.goto(start)
         attempt(groupEndParser, State.AFTER_GROUP_END) ?: return Triple(null, groupEndParser.storage, State.AFTER_GROUP_END)
+        parsinator.goto(start)
+        attempt(separatorParser, State.AFTER_SEPARATOR) ?: return Triple(null, separatorParser.storage, State.AFTER_SEPARATOR)
         parsinator.goto(start)
         attempt(unaryLeftParser, State.AFTER_UNARY_LEFT) ?: return Triple(null, groupStartParser.storage, State.AFTER_UNARY_LEFT)
         parsinator.goto(start)
@@ -160,15 +169,24 @@ class ExpressionParsinatorParser internal constructor(
             StatePermissions.IDENTIFIER,
             StatePermissions.UNARY_LEFT
         ),
+
         AFTER_GROUP_END(
             StatePermissions.BINARY,
             StatePermissions.UNARY_RIGHT,
             StatePermissions.GROUP_END,
+            StatePermissions.SEPARATOR
+        ),
+        AFTER_SEPARATOR(
+            StatePermissions.VALUE,
+            StatePermissions.GROUP_START,
+            StatePermissions.IDENTIFIER,
+            StatePermissions.UNARY_LEFT
         ),
         AFTER_VALUE(
             StatePermissions.UNARY_RIGHT,
             StatePermissions.BINARY,
             StatePermissions.GROUP_END,
+            StatePermissions.SEPARATOR,
         ),
         AFTER_UNARY_LEFT(
             StatePermissions.GROUP_START,
@@ -178,6 +196,7 @@ class ExpressionParsinatorParser internal constructor(
         AFTER_UNARY_RIGHT(
             StatePermissions.BINARY,
             StatePermissions.GROUP_END,
+            StatePermissions.SEPARATOR,
         ),
         AFTER_IDENTIFIER(StatePermissions.GROUP_START),
         FAIL;
@@ -186,6 +205,7 @@ class ExpressionParsinatorParser internal constructor(
         VALUE,
         UNARY_LEFT,
         UNARY_RIGHT,
+        SEPARATOR,
         BINARY,
         GROUP_END,
         GROUP_START,
