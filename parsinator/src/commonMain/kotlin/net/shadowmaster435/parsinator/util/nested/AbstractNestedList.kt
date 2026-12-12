@@ -46,8 +46,7 @@ abstract class AbstractNestedList<T> {
                     continue
                 }
                 val entry = list[i++]
-                value =
-                    if (entry is MutableNestList) subResolve(entry)
+                value = if (entry is MutableNestList) subResolve(entry)
                     else resolver.consumer(entry as T, value)
             }
             return value ?: throw NullPointerException("Failed to resolve nested list.")
@@ -64,6 +63,7 @@ abstract class AbstractNestedList<T> {
     }
 
     //region Finders
+    //i wanna do some code deduplication here but i cant be bothered lol
     open fun flatFind(predicate: (T) -> Boolean): T? {
         var result: T? = null
         flatForEach {
@@ -175,7 +175,7 @@ abstract class AbstractNestedList<T> {
         @JvmSynthetic internal var i = 0
 
         @JvmSynthetic internal lateinit var currentList: List<*>
-        fun at(offset: Int) = currentList.getOrNull(i + offset)?.let {
+        fun atOffset(offset: Int) = currentList.getOrNull(i + offset)?.let {
             NestedListEntry<T>(it)
         }
     }

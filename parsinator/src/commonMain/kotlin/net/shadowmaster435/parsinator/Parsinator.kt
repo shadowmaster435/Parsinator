@@ -6,6 +6,7 @@ import net.shadowmaster435.parsinator.parser.AbstractParsinatorParser
 import net.shadowmaster435.parsinator.util.ParsinatorConstructor
 import net.shadowmaster435.parsinator.util.ParsinatorContext
 import net.shadowmaster435.parsinator.util.ParsinatorDebugFlags
+import net.shadowmaster435.parsinator.util.ParsinatorParserOutput
 import kotlin.jvm.JvmSynthetic
 import kotlin.math.min
 import kotlin.reflect.KClass
@@ -56,11 +57,47 @@ class Parsinator(
         return prev
     }
 
+    fun find(inString: String) = buildList {
+        parser.inlinerCallback = {
+            add(it)
+        }
+        locked = true
+        index = 0
+        actualString = inString
+        parser.parse(this@Parsinator)
+        actualString = null
+        locked = false
+    }
+
+    fun replace(inString: String, with: String): String {
+        val ranges = find(inString)
+        if (ranges.isEmpty()) return inString
+        var result = inString
+        repeat(ranges.size) {
+            val (_, range) = ranges[ranges.size - 1 - it]
+            result = inString.replaceRange(range.first..<range.last, with)
+        }
+        return result
+    }
+    fun replace(inString: String, with: (found: ParsinatorParserOutput) -> String): String {
+        val ranges = find(inString)
+        if (ranges.isEmpty()) return inString
+        var result = inString
+        repeat(ranges.size) {
+            val output = ranges[ranges.size - 1 - it]
+            result = inString.replaceRange(output.range.first..<output.range.last, with(output))
+        }
+        return result
+    }
+
+
     fun substring(offset: Int): String {
         val range = index..<(min(string.length, index + offset))
         return string.substring(range)
     }
-    fun parse(string: String) = multiplatformParse(string)
+    @Suppress("UNCHECKED_CAST")
+    fun <T> parse(string: String): T? = multiplatformParse(string) as T?
+
     inline fun <reified T : Any> getData() = getData(T::class)
     inline fun <reified T : Any> getDataOrElse(ifAbsent: T) = getDataOrElse(T::class, ifAbsent)
     inline fun <reified T : Any> putDataIfAbsent(value: T) = putDataIfAbsent(T::class, value)

@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "net.shadowmaster435"
-version = "2.1.0"
+version = "2.2.0"
 
 repositories {
     mavenCentral()
@@ -63,7 +63,7 @@ tasks.register<Zip>("packageLinuxKlib") {
     from(layout.buildDirectory.dir("classes/kotlin/nativeLinux/main/klib/parsinator"))
 }
 
-tasks.findByPath(":parsinator:assemble")?.finalizedBy("packageLinuxKlib")
+tasks.findByPath(":parsinator:assemble")?.finalizedBy("jvmSourcesJar", "packageLinuxKlib")
 tasks.findByPath(":wrapper")?.let { wrapper ->
     wrapper as Wrapper
     wrapper.gradleVersion = "9.8.0"

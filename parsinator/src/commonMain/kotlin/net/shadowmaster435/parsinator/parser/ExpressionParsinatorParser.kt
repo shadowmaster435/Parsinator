@@ -52,6 +52,7 @@ class ExpressionParsinatorParser internal constructor(
         state = State.EXPRESSION_START
         lastState = State.EXPRESSION_START
         var start = parsinator.index
+        val realStart = parsinator.index
         var depth = 0
         started = true
         var current = tryAllParsers(start, parsinator)
@@ -74,12 +75,15 @@ class ExpressionParsinatorParser internal constructor(
                 }
                 else -> expression.add(current.second)
             }
-            if (terminateIf(parsinator)) {
+            if (parsinator.eof || terminateIf(parsinator)) {
                 storage = expression.immutable()
                 finish(null, start..parsinator.index)
                 storage = construct(parsinator)
                 return null
             }
+        }
+        relock(parsinator) {
+            parsinator.goto(realStart)
         }
         started = false
         return ParsinatorErrorType.EXPRESSION_FAIL
@@ -122,7 +126,10 @@ class ExpressionParsinatorParser internal constructor(
     private fun tryAllParsers(start: Int, parsinator: Parsinator): Triple<ParsinatorErrorType?, Any?, State> {
         fun attempt(parser: AbstractParsinatorParser, state: State): ParsinatorErrorType? {
             if (!state.validState()) return ParsinatorErrorType.EXPRESSION_FAIL
-            return parser.parse(parsinator)
+            parsinator.locked = false
+            val errorType = parser.parse(parsinator)
+            parsinator.locked = false
+            return errorType
         }
         attempt(groupStartParser, State.AFTER_GROUP_START) ?: return Triple(null, groupStartParser.storage, State.AFTER_GROUP_START)
         parsinator.goto(start)
@@ -140,6 +147,7 @@ class ExpressionParsinatorParser internal constructor(
         parsinator.goto(start)
         attempt(valueParser, State.AFTER_VALUE) ?: return Triple(null, groupStartParser.storage, State.AFTER_VALUE)
         parsinator.goto(start)
+        parsinator.locked = true
         return Triple(ParsinatorErrorType.EXPRESSION_FAIL, null, State.FAIL)
     }
 
