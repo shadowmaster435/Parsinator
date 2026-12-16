@@ -150,11 +150,10 @@ class ExpressionParsinatorParser internal constructor(
         parsinator.goto(start)
         attempt(binaryParser, State.AFTER_BINARY) ?: return Triple(null, binaryParser.storage, State.AFTER_BINARY)
         parsinator.goto(start)
-        attempt(valueParser, State.AFTER_VALUE) ?:
-            return Triple(null, valueParser.storage, State.AFTER_VALUE)
+        attempt(valueParser, State.AFTER_VALUE) ?: return Triple(null, valueParser.storage, State.AFTER_VALUE)
         parsinator.goto(start)
-//        attempt(identifierParser, State.AFTER_IDENTIFIER) ?: return Triple(null, identifierParser.storage, State.AFTER_IDENTIFIER)
-//        parsinator.goto(start)
+        attempt(identifierParser, State.AFTER_IDENTIFIER) ?: return Triple(null, identifierParser.storage, State.AFTER_IDENTIFIER)
+        parsinator.goto(start)
 
         parsinator.locked = true
         return Triple(ParsinatorErrorType.EXPRESSION_FAIL, null, State.FAIL)

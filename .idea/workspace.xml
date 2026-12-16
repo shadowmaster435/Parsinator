@@ -163,6 +163,7 @@
   </component>
   <component name="ProblemsViewState">
     <option name="autoscrollToSource" value="true" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
@@ -250,7 +251,7 @@
       <recent name="net.shadowmaster435.parsinator" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.parsinator.Parsinator [jvm]">
+  <component name="RunManager" selected="Gradle.Parsinator [assemble]">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="com.example.Parsinator.nativeTest" />
       <method v="2">
@@ -483,8 +484,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.parsinator.Parsinator [jvm]" />
         <item itemvalue="Gradle.Parsinator [assemble]" />
+        <item itemvalue="Gradle.parsinator.Parsinator [jvm]" />
         <item itemvalue="Gradle.Parsinator [sourcesJar]" />
         <item itemvalue="Gradle.Parsinator [jvmMainClasses]" />
         <item itemvalue="Gradle.Parsinator [jvmJar]" />
