@@ -15,6 +15,7 @@ class NameParsinatorParser(
     override fun shouldParse(parsinator: Parsinator) = parsinator.inbounds(0) && allowedChars.matches(parsinator.char.toString())
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType?  {
+        storage = null
         var collected = ""
         start = parsinator.index
         while (true) {

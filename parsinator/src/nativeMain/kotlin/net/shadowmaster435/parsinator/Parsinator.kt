@@ -22,7 +22,7 @@ internal actual fun Parsinator.multiplatformBoundsDebug(newIndex: Int): Boolean 
 
 @OptIn(ExperimentalForeignApi::class)
 internal actual fun Parsinator.multiplatformParse(string: String): Any? {
-
+    parseTree.clear()
     locked = true
     this.actualString = string
     index = 0

@@ -1,11 +1,11 @@
 package net.shadowmaster435.parsinator
 
 import net.shadowmaster435.parsinator.dsl.ByteParsinatorBuilder
-import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.exception.ParsinatorLockedException
-import net.shadowmaster435.parsinator.util.ByteParsinatorWriter
+import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.util.ByteParsinatorContext
 import net.shadowmaster435.parsinator.util.ByteParsinatorReader
+import net.shadowmaster435.parsinator.util.ByteParsinatorWriter
 import net.shadowmaster435.parsinator.util.ParsinatorDebugFlags
 import kotlin.jvm.JvmSynthetic
 import kotlin.math.min

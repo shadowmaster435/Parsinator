@@ -3,9 +3,8 @@ package net.shadowmaster435.parsinator.parser
 import net.shadowmaster435.parsinator.Parsinator
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
 import net.shadowmaster435.parsinator.util.ParsinatorParserOutput
-import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmField
 import kotlin.jvm.JvmSynthetic
+
 abstract class AbstractParsinatorParser(optional: Boolean, val excludeFromChains: Boolean) {
     var optional = optional; @JvmSynthetic internal set
     var start: Int = 0

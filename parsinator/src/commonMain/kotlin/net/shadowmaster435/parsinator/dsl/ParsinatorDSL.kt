@@ -1,19 +1,7 @@
 package net.shadowmaster435.parsinator.dsl
 
 import net.shadowmaster435.parsinator.Parsinator
-import net.shadowmaster435.parsinator.parser.AbstractParsinatorParser
-import net.shadowmaster435.parsinator.parser.BranchParsinatorParser
-import net.shadowmaster435.parsinator.parser.ChainParsinatorParser
-import net.shadowmaster435.parsinator.parser.ExpressionParsinatorParser
-import net.shadowmaster435.parsinator.parser.ManualParsinatorParser
-import net.shadowmaster435.parsinator.parser.NameParsinatorParser
-import net.shadowmaster435.parsinator.parser.SkipParsinatorParser
-import net.shadowmaster435.parsinator.parser.RecursiveParsinatorParser
-import net.shadowmaster435.parsinator.parser.RepeatParsinatorParser
-import net.shadowmaster435.parsinator.parser.TokenParsinatorParser
-import net.shadowmaster435.parsinator.parser.UntilParsinatorParser
-import net.shadowmaster435.parsinator.parser.WhitespaceParsinatorParser
-import net.shadowmaster435.parsinator.parser.WrapperParsinatorParser
+import net.shadowmaster435.parsinator.parser.*
 import net.shadowmaster435.parsinator.util.ParsinatorConstructor
 import net.shadowmaster435.parsinator.util.ParsinatorContext
 import net.shadowmaster435.parsinator.util.ParsinatorDebugFlags
@@ -159,12 +147,8 @@ open class ParsinatorBuilder internal constructor(protected val isRoot: Boolean 
     open fun use(template: ParsinatorTemplate): ParsinatorHolder {
         val builder = ParsinatorBuilder(true, true)
         template.init.invoke(builder)
-        builder.handlerEntries.forEach {
-            if (it.handler != null) handlerEntries.add(it)
-        }
         if (builder.entries.isEmpty())
             throw IllegalStateException("Template cannot be empty")
-        entries.add(builder.rootEntry!!)
         return builder.rootEntry!!.checkRoot()
     }
 
@@ -657,9 +641,23 @@ class ParsinatorHolder(@JvmSynthetic @JvmField internal val parser: AbstractPars
     @JvmSynthetic internal var handler: ParsinatorConstructor<*>? = null
 
     infix fun <T> makes(handler: @Marker ParsinatorContext.(Any?) -> T) = parser.apply {
-        if (this is SkipParsinatorParser) this.hasMakes = true
+        if (this is SkipParsinatorParser) {
+            this.hasMakes = true
+            this.hasRuns = false
+        }
         this@ParsinatorHolder.handler = ParsinatorConstructor(handler)
     }
+    infix fun runs(handler: @Marker ParsinatorContext.(Any?) -> Unit) = parser.apply {
+        if (this is SkipParsinatorParser) {
+            this.hasRuns = true
+            this.hasMakes = false
+        }
+        this@ParsinatorHolder.handler = ParsinatorConstructor {
+            handler(it)
+            it
+        }
+    }
+
 }
 
 

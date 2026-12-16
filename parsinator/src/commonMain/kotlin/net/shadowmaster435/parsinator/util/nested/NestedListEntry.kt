@@ -2,7 +2,6 @@ package net.shadowmaster435.parsinator.util.nested
 
 import net.shadowmaster435.parsinator.util.ListReference
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmSynthetic
 
 @JvmInline
 value class NestedListEntry<T>(private val v: Pair<T?, ListReference<*>?>) {

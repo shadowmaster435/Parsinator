@@ -23,13 +23,14 @@ class ChainByteParsinatorParser(
     override fun shouldParse(parsinator: ByteParsinator) = chain.first().shouldParse(parsinator)
 
     override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
+        storage = null
         val chainStorage = mutableListOf<Any?>()
         var length = 0 // amount of successfully parsed things
         var index = 0 // chain index
         start = parsinator.index
         var first = true
         while (true) {
-            if (index >= chain.size) {
+            if (index >= chain.size ) {
                 if (!optional && length < minRequiredLength) return ParsinatorErrorType.CHAIN_INCORRECT_LENGTH
                 storage = chainStorage
                 finish(parsinator.bytes, start..parsinator.index)
@@ -37,7 +38,9 @@ class ChainByteParsinatorParser(
                 return null
             }
             val entry = chain[index]
-            if (parsinator.eof) {
+            // we do checks for trailing entries passed by a repeat block here
+            val trailing = (entry is WrapperByteParsinatorParser) && (entry.isTrailing)
+            if (trailing && parsinator.eof) {
                 if (!optional && length < minRequiredLength) return ParsinatorErrorType.CHAIN_INCORRECT_LENGTH
                 storage = chainStorage
                 finish(null, start..parsinator.index)
@@ -46,10 +49,17 @@ class ChainByteParsinatorParser(
             }
             if (first || entry.shouldParse(parsinator)) {
                 val parsed = entry.parse(parsinator)
-                if (parsed == ParsinatorErrorType.EOF || entry.optional) {
-                   if (!entry.optional) length++
-                   if (parsed != ParsinatorErrorType.EOF) {
-                        if (!entry.excludeFromChains) chainStorage.add(entry.storage)
+                if (trailing && parsed != null) {
+                    storage = chainStorage
+                    finish(null, start..parsinator.index)
+                    storage = construct(parsinator)
+                    return null
+                }
+                if (parsed == null || parsed == ParsinatorErrorType.CHAIN_EOF || parsed == ParsinatorErrorType.EOF || entry.optional) {
+                    if (!entry.optional) length++
+                    if (parsed != ParsinatorErrorType.EOF) {
+                        if (!entry.excludeFromChains)
+                            chainStorage.add(entry.storage)
                     } else if (parsinator.eof) return ParsinatorErrorType.CHAIN_EOF
                     else if (!optional) return ParsinatorErrorType.CHAIN_FAIL
                     index++

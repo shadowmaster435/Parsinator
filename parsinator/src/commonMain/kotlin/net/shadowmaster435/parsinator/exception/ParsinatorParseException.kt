@@ -1,7 +1,6 @@
 package net.shadowmaster435.parsinator.exception
 
 import net.shadowmaster435.parsinator.util.ParsinatorError
-import kotlin.text.iterator
 
 class ParsinatorParseException(string: String, error: ParsinatorError) : Exception(
     makeMessage(

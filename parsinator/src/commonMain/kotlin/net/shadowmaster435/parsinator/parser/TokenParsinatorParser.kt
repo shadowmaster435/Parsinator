@@ -13,6 +13,7 @@ class TokenParsinatorParser(
     override fun shouldParse(parsinator: Parsinator) = true
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType?  {
+        storage = null
         val w = WhitespaceParsinatorParser.WHITESPACE
         val b = !requiresSurroundingWhitespace
         val first = b || w.matches(parsinator.atOffset(-1) ?: " ")

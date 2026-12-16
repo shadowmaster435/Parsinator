@@ -8,8 +8,8 @@ class ManualParsinatorParser(optional: Boolean, excludeFromChains: Boolean, priv
     override fun shouldParse(parsinator: Parsinator) = true
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
-        held = null
         storage = null
+        held = null
         start = parsinator.index
         var error: ParsinatorErrorType? = null
         relock(parsinator) {

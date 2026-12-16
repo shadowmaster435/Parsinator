@@ -1,6 +1,5 @@
 package net.shadowmaster435.parsinator.parser.bytes.array
 
-import net.shadowmaster435.parsinator.util.appendDouble
 import net.shadowmaster435.parsinator.util.appendShort
 import net.shadowmaster435.parsinator.util.getShort
 

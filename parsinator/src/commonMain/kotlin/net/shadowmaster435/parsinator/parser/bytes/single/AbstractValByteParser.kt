@@ -20,8 +20,10 @@ sealed class AbstractValByteParser(
     protected abstract fun convertVal(v: Number): ByteArray
     override fun shouldParse(parsinator: ByteParsinator) = true
 
-    override fun parse(parsinator: ByteParsinator) =
-        if (stride > 1) withNoStride(parsinator) else withStride(parsinator)
+    override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
+        storage = null
+        return if (stride > 1) withNoStride(parsinator) else withStride(parsinator)
+    }
 
     private fun withStride(parsinator: ByteParsinator): ParsinatorErrorType? {
         if (requireAllBytes && !parsinator.inbounds((byteCount - 1) * stride)) return ParsinatorErrorType.EOF

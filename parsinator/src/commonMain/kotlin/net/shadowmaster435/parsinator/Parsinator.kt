@@ -7,6 +7,7 @@ import net.shadowmaster435.parsinator.util.ParsinatorConstructor
 import net.shadowmaster435.parsinator.util.ParsinatorContext
 import net.shadowmaster435.parsinator.util.ParsinatorDebugFlags
 import net.shadowmaster435.parsinator.util.ParsinatorParserOutput
+import net.shadowmaster435.parsinator.util.parse_tree.MutableParseTree
 import kotlin.jvm.JvmSynthetic
 import kotlin.math.min
 import kotlin.reflect.KClass
@@ -19,6 +20,8 @@ class Parsinator(
 ) {
     @JvmSynthetic internal var actualString: String? = null
     @JvmSynthetic internal val data = hashMapOf<KClass<*>, Any>()
+    @JvmSynthetic internal val parseTree = MutableParseTree(this)
+
 
     val string: String get() {
         if (actualString == null) throw IllegalStateException("Cannot get string while not parsing")

@@ -1,12 +1,10 @@
 package net.shadowmaster435.parsinator
 
-import net.shadowmaster435.parsinator.dsl.ParsinatorTemplate
 import net.shadowmaster435.parsinator.exception.ParsinatorIllegalIndexException
 import net.shadowmaster435.parsinator.exception.ParsinatorParseException
 import net.shadowmaster435.parsinator.util.ParsinatorError
-import kotlin.math.ceil
-import kotlin.math.max
 import kotlin.math.min
+
 
 
 @JvmSynthetic
@@ -23,6 +21,7 @@ internal actual fun Parsinator.multiplatformBoundsDebug(newIndex: Int): Boolean 
 
 @JvmSynthetic
 internal actual fun Parsinator.multiplatformParse(string: String): Any? {
+    parseTree.clear()
     locked = true
     this.actualString = string
     index = 0

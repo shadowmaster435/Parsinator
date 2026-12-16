@@ -12,10 +12,13 @@ class UntilParsinatorParser internal constructor(
     override fun shouldParse(parsinator: Parsinator) = true
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
+        storage = null
         val start = parsinator.index
-        while (!parsinator.eof && stops.none {
-            parsinator.substring(it.length) == it
-        }) parsinator.inc()
+        relock(parsinator) {
+            while (!parsinator.eof && stops.none {
+                parsinator.substring(it.length) == it
+            }) parsinator.inc()
+        }
         val index = parsinator.index
         if (parsinator.eof || !parsinator.string.startsWith(stops[0], index))
             return ParsinatorErrorType.UNTIL_EOF

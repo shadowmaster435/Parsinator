@@ -97,12 +97,8 @@ open class ByteParsinatorBuilder protected constructor(protected val isRoot: Boo
     open fun use(template: ByteParsinatorTemplate): ByteParsinatorHolder {
         val builder = ByteParsinatorBuilder(isRoot = true, isTemplate = true)
         template.init.invoke(builder)
-        builder.handlerEntries.forEach {
-            if (it.reader != null) handlerEntries.add(it)
-        }
         if (builder.entries.isEmpty())
             throw IllegalStateException("Template cannot be empty")
-        entries.add(builder.rootEntry!!)
         return builder.rootEntry!!.checkRoot()
     }
 

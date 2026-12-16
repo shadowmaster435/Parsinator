@@ -24,8 +24,11 @@ sealed class AbstractListByteParser<T>(
 
     override fun shouldParse(parsinator: ByteParsinator) = true
 
-    override fun parse(parsinator: ByteParsinator) =
-        if (stride > 1) withNoStride(parsinator) else withStride(parsinator)
+    override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
+        storage = null
+        return if (stride > 1) withNoStride(parsinator) else withStride(parsinator)
+    }
+
 
     private fun withStride(parsinator: ByteParsinator): ParsinatorErrorType? {
         val len = parsinator.bytes.varLengthWithLength(parsinator.index)

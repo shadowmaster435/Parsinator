@@ -21,13 +21,14 @@ class ChainParsinatorParser(
     override fun shouldParse(parsinator: Parsinator) = chain.first().shouldParse(parsinator)
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
+        storage = null
         val chainStorage = mutableListOf<Any?>()
         var length = 0 // amount of successfully parsed things
         var index = 0 // chain index
         start = parsinator.index
         var first = true
         while (true) {
-            if (index >= chain.size) {
+            if (index >= chain.size ) {
                 if (!optional && length < minRequiredLength) return ParsinatorErrorType.CHAIN_INCORRECT_LENGTH
                 storage = chainStorage
                 finish(parsinator.string, start..parsinator.index)
@@ -52,12 +53,13 @@ class ChainParsinatorParser(
                     storage = construct(parsinator)
                     return null
                 }
-                if (parsed == null || parsed == ParsinatorErrorType.EOF || entry.optional) {
+                if (parsed == null || parsed == ParsinatorErrorType.CHAIN_EOF || parsed == ParsinatorErrorType.EOF || entry.optional) {
                     if (!entry.optional) length++
                     val isWhitespace =
                         entry is WhitespaceParsinatorParser || entry is WrapperParsinatorParser && entry.isWhitespace
                     if (parsed != ParsinatorErrorType.EOF) {
-                        if (!isWhitespace && !entry.excludeFromChains) chainStorage.add(entry.storage)
+                        if (!isWhitespace && !entry.excludeFromChains)
+                            chainStorage.add(entry.storage)
                     } else if (parsinator.eof) return ParsinatorErrorType.CHAIN_EOF
                     else if (!optional) return ParsinatorErrorType.CHAIN_FAIL
                     index++

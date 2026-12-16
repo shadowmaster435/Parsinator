@@ -2,9 +2,8 @@ package net.shadowmaster435.parsinator.parser
 
 import net.shadowmaster435.parsinator.Parsinator
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
-import kotlin.jvm.JvmInline
 import kotlin.jvm.JvmField
-import kotlin.jvm.JvmSynthetic
+
 class WhitespaceParsinatorParser(
     optional: Boolean,
 ) : AbstractParsinatorParser(optional, true) {

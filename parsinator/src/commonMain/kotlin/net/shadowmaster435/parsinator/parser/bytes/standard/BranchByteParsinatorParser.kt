@@ -18,6 +18,7 @@ class BranchByteParsinatorParser(
     override fun shouldParse(parsinator: ByteParsinator) = true
 
     override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
+        storage = null
         var index = 0
         start = parsinator.index
         var error: ParsinatorErrorType? = null

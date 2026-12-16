@@ -1,7 +1,6 @@
 package net.shadowmaster435.parsinator.util
 
 import net.shadowmaster435.parsinator.ByteParsinator
-import kotlin.collections.set
 import kotlin.jvm.JvmInline
 import kotlin.reflect.KClass
 

@@ -1,8 +1,8 @@
 package net.shadowmaster435.parsinator.util
 
 import net.shadowmaster435.parsinator.Parsinator
-import kotlin.collections.set
 import kotlin.jvm.JvmInline
+import kotlin.jvm.JvmOverloads
 import kotlin.reflect.KClass
 
 @JvmInline
@@ -30,4 +30,8 @@ value class ParsinatorContext(
     fun <T : Any> ifDataPresent(klass: KClass<T>, func: T.() -> Unit) {
         getData(klass)?.let { it.func() }
     }
+    @JvmOverloads fun enter(name: String, metadata: Any? = null) = v.third.parseTree.enter(name, metadata)
+    @JvmOverloads fun exit(name: String, metadata: Any? = null) = v.third.parseTree.exit(name, metadata)
+    @JvmOverloads fun mark(name: String, metadata: Any? = null) = v.third.parseTree.mark(name, metadata)
+
 }

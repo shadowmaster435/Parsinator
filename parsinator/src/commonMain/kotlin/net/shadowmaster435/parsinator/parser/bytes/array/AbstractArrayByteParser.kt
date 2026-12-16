@@ -4,7 +4,6 @@ import net.shadowmaster435.parsinator.ByteParsinator
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
-import net.shadowmaster435.parsinator.util.getShort
 
 sealed class AbstractArrayByteParser<T>(
     optional: Boolean,
@@ -25,8 +24,10 @@ sealed class AbstractArrayByteParser<T>(
 
     override fun shouldParse(parsinator: ByteParsinator) = true
 
-    override fun parse(parsinator: ByteParsinator) =
-        if (stride > 1) withNoStride(parsinator) else withStride(parsinator)
+    override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
+        storage = null
+        return if (stride > 1) withNoStride(parsinator) else withStride(parsinator)
+    }
 
     private fun withStride(parsinator: ByteParsinator): ParsinatorErrorType? {
         if (!parsinator.inbounds(stride * byteCount * size - 1)) return ParsinatorErrorType.EOF

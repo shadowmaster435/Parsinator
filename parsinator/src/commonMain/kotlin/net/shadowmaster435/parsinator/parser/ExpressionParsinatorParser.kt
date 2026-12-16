@@ -47,6 +47,7 @@ class ExpressionParsinatorParser internal constructor(
     override fun shouldParse(parsinator: Parsinator) = true
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
+        storage = null
         expression.clearAll()
         currentPrecedence = 0
         state = State.EXPRESSION_START
@@ -55,10 +56,12 @@ class ExpressionParsinatorParser internal constructor(
         val realStart = parsinator.index
         var depth = 0
         started = true
+        var first = true
         var current = tryAllParsers(start, parsinator)
         while (current.third != State.FAIL) {
             start = parsinator.index
-            current = tryAllParsers(start, parsinator)
+            if (!first) current = tryAllParsers(start, parsinator)
+            first = false
             when(current.third) {
                 State.AFTER_GROUP_START -> {
                     depth++
@@ -73,11 +76,13 @@ class ExpressionParsinatorParser internal constructor(
                     expression.decreaseDepth()
                     expression.increaseDepth()
                 }
-                else -> expression.add(current.second)
+                else -> expression.add(
+                    current.second
+                )
             }
             if (parsinator.eof || terminateIf(parsinator)) {
                 storage = expression.immutable()
-                finish(null, start..parsinator.index)
+                finish(parsinator.string, start..parsinator.index)
                 storage = construct(parsinator)
                 return null
             }
@@ -125,6 +130,8 @@ class ExpressionParsinatorParser internal constructor(
 
     private fun tryAllParsers(start: Int, parsinator: Parsinator): Triple<ParsinatorErrorType?, Any?, State> {
         fun attempt(parser: AbstractParsinatorParser, state: State): ParsinatorErrorType? {
+            lastState = this.state
+            this.state = state
             if (!state.validState()) return ParsinatorErrorType.EXPRESSION_FAIL
             parsinator.locked = false
             val errorType = parser.parse(parsinator)
@@ -137,16 +144,18 @@ class ExpressionParsinatorParser internal constructor(
         parsinator.goto(start)
         attempt(separatorParser, State.AFTER_SEPARATOR) ?: return Triple(null, separatorParser.storage, State.AFTER_SEPARATOR)
         parsinator.goto(start)
-        attempt(unaryLeftParser, State.AFTER_UNARY_LEFT) ?: return Triple(null, groupStartParser.storage, State.AFTER_UNARY_LEFT)
+        attempt(unaryLeftParser, State.AFTER_UNARY_LEFT) ?: return Triple(null, unaryLeftParser.storage, State.AFTER_UNARY_LEFT)
         parsinator.goto(start)
-        attempt(unaryRightParser, State.AFTER_UNARY_RIGHT) ?: return Triple(null, groupStartParser.storage, State.AFTER_UNARY_RIGHT)
+        attempt(unaryRightParser, State.AFTER_UNARY_RIGHT) ?: return Triple(null, unaryRightParser.storage, State.AFTER_UNARY_RIGHT)
         parsinator.goto(start)
-        attempt(binaryParser, State.AFTER_BINARY) ?: return Triple(null, groupStartParser.storage, State.AFTER_BINARY)
+        attempt(binaryParser, State.AFTER_BINARY) ?: return Triple(null, binaryParser.storage, State.AFTER_BINARY)
         parsinator.goto(start)
-        attempt(identifierParser, State.AFTER_IDENTIFIER) ?: return Triple(null, groupStartParser.storage, State.AFTER_IDENTIFIER)
+        attempt(valueParser, State.AFTER_VALUE) ?:
+            return Triple(null, valueParser.storage, State.AFTER_VALUE)
         parsinator.goto(start)
-        attempt(valueParser, State.AFTER_VALUE) ?: return Triple(null, groupStartParser.storage, State.AFTER_VALUE)
-        parsinator.goto(start)
+//        attempt(identifierParser, State.AFTER_IDENTIFIER) ?: return Triple(null, identifierParser.storage, State.AFTER_IDENTIFIER)
+//        parsinator.goto(start)
+
         parsinator.locked = true
         return Triple(ParsinatorErrorType.EXPRESSION_FAIL, null, State.FAIL)
     }
@@ -206,7 +215,12 @@ class ExpressionParsinatorParser internal constructor(
             StatePermissions.GROUP_END,
             StatePermissions.SEPARATOR,
         ),
-        AFTER_IDENTIFIER(StatePermissions.GROUP_START),
+        AFTER_IDENTIFIER(
+            StatePermissions.UNARY_RIGHT,
+            StatePermissions.BINARY,
+            StatePermissions.GROUP_END,
+            StatePermissions.SEPARATOR,
+        ),
         FAIL;
     }
     enum class StatePermissions {

@@ -1,8 +1,6 @@
 package net.shadowmaster435.parsinator.parser.bytes.standard
 
 import net.shadowmaster435.parsinator.ByteParsinator
-import net.shadowmaster435.parsinator.Parsinator
-import net.shadowmaster435.parsinator.parser.AbstractParsinatorParser
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
@@ -12,8 +10,8 @@ class ManualByteParsinatorParser<T>(optional: Boolean, excludeFromChains: Boolea
     override fun shouldParse(parsinator: ByteParsinator) = true
 
     override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
-        held = null
         storage = null
+        held = null
         start = parsinator.index
         var error: ParsinatorErrorType? = null
         relock(parsinator) {

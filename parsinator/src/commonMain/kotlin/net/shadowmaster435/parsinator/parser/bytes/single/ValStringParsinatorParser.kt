@@ -11,6 +11,7 @@ class ValStringParsinatorParser(
     override fun shouldParse(parsinator: ByteParsinator) = true
 
     override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
+        storage = null
         val builder = StringBuilder()
         var i = 0
         while (!parsinator.eof && parsinator.byte != 0.toByte()) {

@@ -1,8 +1,6 @@
 package net.shadowmaster435.parsinator.parser.bytes.standard
 
 import net.shadowmaster435.parsinator.ByteParsinator
-import net.shadowmaster435.parsinator.Parsinator
-import net.shadowmaster435.parsinator.parser.AbstractParsinatorParser
 import net.shadowmaster435.parsinator.parser.bytes.AbstractByteParsinatorParser
 import net.shadowmaster435.parsinator.util.ByteParsinatorWriteResult
 import net.shadowmaster435.parsinator.util.ParsinatorErrorType
@@ -15,6 +13,7 @@ class SkipByteParsinatorParser(@JvmField val incBy: Int, @JvmField val incUntil:
 
     override fun shouldParse(parsinator: ByteParsinator) = true
     override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
+        storage = null
         start = parsinator.index
         relock(parsinator) {
             if (incUntil != null) while (

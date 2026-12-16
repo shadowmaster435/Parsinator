@@ -8,6 +8,8 @@ import kotlin.jvm.JvmSynthetic
 class SkipParsinatorParser(@JvmField val incBy: Int, @JvmField val incUntil: ((char: Char) -> Boolean)? = null) : AbstractParsinatorParser(false, true) {
     @JvmSynthetic
     var hasMakes: Boolean = false
+    @JvmSynthetic
+    var hasRuns: Boolean = false
 
     override fun shouldParse(parsinator: Parsinator) = true
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
@@ -18,9 +20,10 @@ class SkipParsinatorParser(@JvmField val incBy: Int, @JvmField val incUntil: ((c
             ) relock(parsinator) {parsinator.inc()}
             else relock(parsinator) {parsinator.inc(incBy)}
         }
-        if (hasMakes) {
+        if (hasMakes || hasRuns) {
             finish(parsinator.string, start..parsinator.index)
-            storage = construct(parsinator)
+            if (!hasRuns) storage = construct(parsinator)
+            else construct(parsinator)
         }
         return null
     }

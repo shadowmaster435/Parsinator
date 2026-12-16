@@ -16,6 +16,7 @@ open class RecursiveParsinatorParser(
     override fun shouldParse(parsinator: Parsinator) = shouldIncreaseDepth(parsinator)
 
     override fun parse(parsinator: Parsinator): ParsinatorErrorType? {
+        storage = null
         var currentStorage = mutableListOf<Any?>()
         val storageStack = Stack<MutableList<Any?>>()
         storageStack.push(currentStorage)

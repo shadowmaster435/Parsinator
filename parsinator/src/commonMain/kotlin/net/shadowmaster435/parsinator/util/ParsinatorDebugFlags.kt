@@ -1,8 +1,7 @@
 package net.shadowmaster435.parsinator.util
 import kotlin.jvm.JvmInline
-import kotlin.jvm.JvmField
 import kotlin.jvm.JvmStatic
-import kotlin.jvm.JvmSynthetic
+
 @JvmInline
 value class ParsinatorDebugFlags private constructor(
     private val flags: Int

@@ -18,6 +18,7 @@ sealed class AbstractTableByteParser<V>(
     protected abstract fun writeVal(v: V): ByteArray
 
     override fun parse(parsinator: ByteParsinator): ParsinatorErrorType? {
+        storage = null
         val entries = mutableListOf<V>()
         val valLen = parsinator.bytes.varLengthWithLength(parsinator.index)
         val valInc = valLen.second
